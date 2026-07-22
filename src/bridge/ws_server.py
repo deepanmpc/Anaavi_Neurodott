@@ -34,6 +34,11 @@ class LaRaBridge:
         self._thread: Optional[threading.Thread] = None
         self._start_callback: Optional[Callable] = None
         self._stop_callback:  Optional[Callable] = None
+        
+        self._teaching_answer_callback: Optional[Callable] = None
+        self._teaching_hint_callback: Optional[Callable] = None
+        self._teaching_repeat_callback: Optional[Callable] = None
+        
         self._session_active = False
         self._cb_lock = threading.Lock()
 
@@ -52,6 +57,18 @@ class LaRaBridge:
     def on_session_stop(self, callback: Callable):
         self._stop_callback = callback
         log.info("[Bridge] session_stop callback registered")
+
+    def on_teaching_answer(self, callback: Callable):
+        self._teaching_answer_callback = callback
+        log.info("[Bridge] teaching_answer callback registered")
+
+    def on_teaching_hint(self, callback: Callable):
+        self._teaching_hint_callback = callback
+        log.info("[Bridge] teaching_hint callback registered")
+
+    def on_teaching_repeat(self, callback: Callable):
+        self._teaching_repeat_callback = callback
+        log.info("[Bridge] teaching_repeat callback registered")
 
     def start(self):
         self._thread = threading.Thread(
@@ -133,6 +150,18 @@ class LaRaBridge:
                 elif msg_type == "session_stop":
                     log.info(f"[Bridge] <- session_stop")
                     await self._handle_session_stop(websocket)
+                elif msg_type == "teaching_answer":
+                    log.info(f"[Bridge] <- teaching_answer")
+                    if self._teaching_answer_callback:
+                        self._teaching_answer_callback(msg.get("activityId"), msg.get("answer"))
+                elif msg_type == "teaching_hint":
+                    log.info(f"[Bridge] <- teaching_hint")
+                    if self._teaching_hint_callback:
+                        self._teaching_hint_callback(msg.get("activityId"))
+                elif msg_type == "teaching_repeat":
+                    log.info(f"[Bridge] <- teaching_repeat")
+                    if self._teaching_repeat_callback:
+                        self._teaching_repeat_callback(msg.get("activityId"))
                 else:
                     log.debug(f"[Bridge] Ignored unknown/invalid command type: {msg_type}")
 

@@ -177,6 +177,9 @@ def build_session_payload(
     # The stats "learning" and "reinforcement" are already built by Managers if linked
     payload["learningProgress"] = _build_learning_progress_from_stats(stats.get("learning", []))
     
+    # Teaching Progress (from TeachingEngine)
+    payload["teachingProgress"] = stats.get("teaching", [])
+    
     # Reinforcement data
     payload["reinforcementData"] = _build_reinforcement_data_from_stats(stats.get("reinforcement", []))
     
@@ -209,35 +212,48 @@ def _build_learning_progress_from_stats(learning_stats: list) -> list:
 def _build_reinforcement_data_from_stats(reinforcement_stats: list) -> dict:
     if not reinforcement_stats:
         return {
-            "praiseSuccessRate": 0.0, "achievementSuccessRate": 0.0,
-            "validationSuccessRate": 0.0, "encouragementSuccessRate": 0.0,
-            "bestReinforcementStyle": "CALM_VALIDATION"
+            "calmValidationSuccess": 0, "calmValidationTotal": 0,
+            "praisedBasedSuccess": 0, "praisedBasedTotal": 0,
+            "achievementBasedSuccess": 0, "achievementBasedTotal": 0,
+            "playfulSuccess": 0, "playfulTotal": 0,
+            "preferredStyle": "calm_validation"
         }
-    
-    best = "CALM_VALIDATION"
-    best_rate = -1.0
-    
+
     data = {
-        "praiseSuccessRate": 0.0,
-        "achievementSuccessRate": 0.0,
-        "validationSuccessRate": 0.0,
-        "encouragementSuccessRate": 0.0,
+        "calmValidationSuccess": 0, "calmValidationTotal": 0,
+        "praisedBasedSuccess": 0, "praisedBasedTotal": 0,
+        "achievementBasedSuccess": 0, "achievementBasedTotal": 0,
+        "playfulSuccess": 0, "playfulTotal": 0,
+        "preferredStyle": "calm_validation"
     }
-    
+
+    best = "calm_validation"
+    best_rate = -1.0
+
     for s in reinforcement_stats:
-        style = s.get("style_name", "")
-        rate = s.get("success_rate", 0.0)
-        
-        if "praise" in style: data["praiseSuccessRate"] = rate
-        elif "achievement" in style: data["achievementSuccessRate"] = rate
-        elif "validation" in style: data["validationSuccessRate"] = rate
-        elif "encouragement" in style: data["encouragementSuccessRate"] = rate
-        
+        style = (s.get("style_name", "") or "").lower()
+        success = s.get("success_count", 0) or 0
+        total = s.get("total_uses", 0) or 0
+        rate = s.get("success_rate", 0.0) or 0.0
+
+        if "calm" in style:
+            data["calmValidationSuccess"] = success
+            data["calmValidationTotal"] = total
+        elif "praise" in style:
+            data["praisedBasedSuccess"] = success
+            data["praisedBasedTotal"] = total
+        elif "achievement" in style:
+            data["achievementBasedSuccess"] = success
+            data["achievementBasedTotal"] = total
+        elif "playful" in style:
+            data["playfulSuccess"] = success
+            data["playfulTotal"] = total
+
         if rate > best_rate:
             best_rate = rate
-            best = style
-            
-    data["bestReinforcementStyle"] = best.upper()
+            best = style if style else "calm_validation"
+
+    data["preferredStyle"] = best
     return data
 
 

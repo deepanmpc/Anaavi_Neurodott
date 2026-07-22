@@ -100,6 +100,12 @@ except ImportError as e:
     logging.warning(f"Could not import VectorMemory: {e}")
     VectorMemory = None
 
+try:
+    from src.teaching.teaching_engine import TeachingEngine
+except ImportError as e:
+    logging.warning(f"Could not import TeachingEngine: {e}")
+    TeachingEngine = None
+
 # --- SINGLETON STT SERVICE ---
 class STTService:
     _instance = None
@@ -317,6 +323,44 @@ def run_conversation_loop(bridge=None, skip_wake_word=False, session=None):
     if session:
         session.learning_manager = learning_manager
         session.reinforcement_manager = reinforcement_manager
+
+    # Initialize TeachingEngine
+    teaching_engine = None
+    if TeachingEngine and session and bridge:
+        try:
+            logging.info(f"[TeachingEngine] Initializing for child {session.child_id}, session {session.session_uuid}")
+            teaching_engine = TeachingEngine(session.child_id, session.session_uuid)
+            
+            def _on_teaching_event(event_name: str, payload: dict):
+                _emit(event_name, **payload)
+                
+            teaching_engine.on_event(_on_teaching_event)
+            
+            def _handle_answer(activity_id, answer):
+                if teaching_engine:
+                    teaching_engine.handle_answer(activity_id, answer)
+            
+            def _handle_hint(activity_id):
+                if teaching_engine:
+                    teaching_engine.handle_hint(activity_id)
+            
+            def _handle_repeat(activity_id):
+                if teaching_engine:
+                    teaching_engine.handle_repeat(activity_id)
+
+            bridge.on_teaching_answer(_handle_answer)
+            bridge.on_teaching_hint(_handle_hint)
+            bridge.on_teaching_repeat(_handle_repeat)
+            
+            # Bind to session for end-of-session reporting
+            session.teaching_engine = teaching_engine
+            
+            # Start the teaching flow
+            teaching_engine.load_curriculum_queue()
+            teaching_engine.start()
+        except Exception as e:
+            logging.error(f"[TeachingEngine] Failed to initialize: {e}", exc_info=True)
+            teaching_engine = None
 
     # Initialize Child Preference Manager
     preference_manager = None

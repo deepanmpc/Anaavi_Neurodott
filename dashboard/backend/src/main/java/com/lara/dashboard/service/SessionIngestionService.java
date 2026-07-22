@@ -55,9 +55,15 @@ public class SessionIngestionService {
         updateSessionFields(session, req, child);
         session = sessionRepository.save(session);
 
-        // 3. Cleanup existing detail metrics (if updating)
+        // 3. Cleanup existing detail metrics (if updating from dual persistence)
         turnMetricRepo.deleteBySessionId(session.getId());
         analyticsRepo.deleteBySessionId(session.getId());
+        visionMetricsRepo.deleteBySessionId(session.getId());
+        voiceMetricsRepo.deleteBySessionId(session.getId());
+        emotionalHistoryRepo.deleteBySessionId(session.getId());
+        engagementHistoryRepo.deleteBySessionId(session.getId());
+        activityRepo.deleteBySessionId(session.getId());
+        difficultyRepo.deleteBySessionId(session.getId());
 
         // 4. Insert turn metrics
         if (req.getTurns() != null) {

@@ -13,4 +13,8 @@ public interface ChildActivityPerformanceRepository extends JpaRepository<ChildA
     List<ChildActivityPerformance> findByChildIdOrderByAvgScoreDesc(Long childId);
 
     Optional<ChildActivityPerformance> findByChildIdAndActivityName(Long childId, String activityName);
+
+    @org.springframework.data.jpa.repository.Modifying
+    @org.springframework.data.jpa.repository.Query("DELETE FROM ChildActivityPerformance a WHERE a.session.id = :sessionId")
+    void deleteBySessionId(@org.springframework.data.repository.query.Param("sessionId") Long sessionId);
 }

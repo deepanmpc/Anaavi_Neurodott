@@ -13,4 +13,8 @@ public interface ChildEmotionalHistoryRepository extends JpaRepository<ChildEmot
     List<ChildEmotionalHistory> findByChildIdAndRecordedDateBetween(Long childId, LocalDate from, LocalDate to);
 
     List<ChildEmotionalHistory> findTop7ByChildIdOrderByRecordedDateDesc(Long childId);
+
+    @org.springframework.data.jpa.repository.Modifying
+    @org.springframework.data.jpa.repository.Query("DELETE FROM ChildEmotionalHistory e WHERE e.session.id = :sessionId")
+    void deleteBySessionId(@org.springframework.data.repository.query.Param("sessionId") Long sessionId);
 }

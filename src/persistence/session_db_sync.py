@@ -204,8 +204,8 @@ class SessionDBSync:
         
         params = (
             session_id, child_id, data.get("avg_speaking_rate_wpm"), data.get("avg_utterance_length_words"),
-            data.get("avg_volume"), data.get("utterance_count"), stability, data.get("pct_vocal_arousal"),
-            data.get("pct_vocal_neutral"), data.get("pct_vocal_withdrawal")
+            data.get("avg_volume"), data.get("utterance_count"), stability, data.get("pct_vocal_neutral"),
+            data.get("pct_vocal_arousal"), data.get("pct_vocal_withdrawal")
         )
         self.db.execute(query, params)
 

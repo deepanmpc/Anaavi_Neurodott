@@ -8,11 +8,14 @@ import {
     History,
     TrendingUp,
     AlertTriangle,
-    Network
+    Network,
+    BookOpen
 } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import ForceGraph3D from 'react-force-graph-3d';
 import SpriteText from 'three-spritetext';
+import TeachingProgressTable from '../teaching/TeachingProgressTable';
+import CurriculumAssignmentPanel from '../teaching/CurriculumAssignmentPanel';
 import {
     BarChart,
     Bar,
@@ -368,6 +371,29 @@ export default function ClinicalStudentSections({ analytics: rawAnalytics, riskS
                                     </BarChart>
                                 </ResponsiveContainer>
                             )}
+                        </div>
+                    </article>
+                </div>
+            </SectionBlock>
+
+            {/* Curriculum & Teaching Progress */}
+            <SectionBlock
+                icon={<BookOpen size={18} strokeWidth={2.2} />}
+                label="Teaching Engine"
+                title="Curriculum & Topic Mastery"
+                subtitle="Progress on assigned teaching topics and curriculum queue."
+            >
+                <div className="clinical-section-grid clinical-section-grid--two-column" style={{ gridTemplateColumns: '1fr 3fr' }}>
+                    <article className="clinical-panel">
+                        <h3 className="clinical-panel__title">Curriculum Queue</h3>
+                        <div style={{ marginTop: 16 }}>
+                            <CurriculumAssignmentPanel childId={analytics?.patient?.id} />
+                        </div>
+                    </article>
+                    <article className="clinical-panel">
+                        <h3 className="clinical-panel__title">Topic Mastery History</h3>
+                        <div style={{ marginTop: 16 }}>
+                            <TeachingProgressTable childId={analytics?.patient?.id} />
                         </div>
                     </article>
                 </div>

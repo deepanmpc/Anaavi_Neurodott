@@ -10,4 +10,8 @@ import java.util.List;
 public interface ChildEngagementHistoryRepository extends JpaRepository<ChildEngagementHistory, Long> {
 
     List<ChildEngagementHistory> findTop7ByChildIdOrderByRecordedDateDesc(Long childId);
+
+    @org.springframework.data.jpa.repository.Modifying
+    @org.springframework.data.jpa.repository.Query("DELETE FROM ChildEngagementHistory e WHERE e.session.id = :sessionId")
+    void deleteBySessionId(@org.springframework.data.repository.query.Param("sessionId") Long sessionId);
 }

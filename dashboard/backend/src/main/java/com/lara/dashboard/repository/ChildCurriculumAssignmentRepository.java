@@ -13,4 +13,8 @@ public interface ChildCurriculumAssignmentRepository extends JpaRepository<Child
     List<ChildCurriculumAssignment> findByChildId(Long childId);
 
     List<ChildCurriculumAssignment> findByChildIdAndStatus(Long childId, CurriculumAssignmentStatus status);
+
+    List<ChildCurriculumAssignment> findByChildIdOrderByAssignedAtAsc(Long childId);
+    
+    boolean existsByChildIdAndTopicId(Long childId, Long topicId);
 }
