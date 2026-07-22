@@ -21,6 +21,50 @@ public class SessionService {
 
     private final SessionRepository sessionRepository;
     private final ChildRepository childRepository;
+    private final com.lara.dashboard.repository.SessionTurnMetricRepository sessionTurnMetricRepository;
+
+    @Transactional(readOnly = true)
+    public com.lara.dashboard.dto.SessionConversationResponse getConversation(String email, String sessionUuid) {
+        Session session = sessionRepository.findBySessionUuid(sessionUuid)
+                .orElseGet(() -> sessionRepository.findBySessionId(sessionUuid)
+                        .orElseThrow(() -> new RuntimeException("Session not found")));
+
+        if (session.getChild() == null || session.getChild().getParent() == null ||
+                !session.getChild().getParent().getEmail().equals(email)) {
+            throw new RuntimeException("Unauthorized");
+        }
+
+        java.util.List<com.lara.dashboard.entity.SessionTurnMetric> turns = sessionTurnMetricRepository.findBySessionIdOrderByTurnNumberAsc(session.getId());
+        java.util.List<com.lara.dashboard.dto.SessionConversationResponse.Message> messages = new java.util.ArrayList<>();
+
+        for (com.lara.dashboard.entity.SessionTurnMetric turn : turns) {
+            if (turn.getChildUtterance() != null && !turn.getChildUtterance().trim().isEmpty()) {
+                messages.add(com.lara.dashboard.dto.SessionConversationResponse.Message.builder()
+                        .id("turn-" + turn.getTurnNumber() + "-child")
+                        .speaker("child")
+                        .text(turn.getChildUtterance())
+                        .timestamp(turn.getTimestamp().toString() + "Z")
+                        .build());
+            }
+
+            if (turn.getLaraResponse() != null && !turn.getLaraResponse().trim().isEmpty()) {
+                messages.add(com.lara.dashboard.dto.SessionConversationResponse.Message.builder()
+                        .id("turn-" + turn.getTurnNumber() + "-lara")
+                        .speaker("lara")
+                        .text(turn.getLaraResponse())
+                        .timestamp(turn.getTimestamp().plusSeconds(1).toString() + "Z")
+                        .build());
+            }
+        }
+
+        String status = session.getCompletionStatus() != null ? session.getCompletionStatus().name() : (session.getStatus() != null ? session.getStatus().name() : "IN_PROGRESS");
+
+        return com.lara.dashboard.dto.SessionConversationResponse.builder()
+                .sessionUuid(sessionUuid)
+                .status(status)
+                .messages(messages)
+                .build();
+    }
 
     @Transactional
     public void saveSessionEnd(SessionEndRequest request) {

@@ -39,4 +39,11 @@ public class FamilyController {
         response.put("status", "SAVED");
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/sessions/{sessionUuid}/conversation")
+    public ResponseEntity<com.lara.dashboard.dto.SessionConversationResponse> getConversation(Authentication authentication, @PathVariable String sessionUuid) {
+        String email = authentication.getName();
+        com.lara.dashboard.dto.SessionConversationResponse response = sessionService.getConversation(email, sessionUuid);
+        return ResponseEntity.ok(response);
+    }
 }

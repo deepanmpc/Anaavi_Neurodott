@@ -12,6 +12,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import VoicePresence from '../../components/voice/VoicePresence';
 import SessionHeader from '../../components/voice/SessionHeader';
 import SessionControlDock from '../../components/voice/SessionControlDock';
+import ConversationHistory from '../../components/voice/ConversationHistory';
 import ListeningIndicator from '../../components/voice/ListeningIndicator';
 import ThinkingIndicator from '../../components/voice/ThinkingIndicator';
 import { Play } from 'lucide-react';
@@ -107,9 +108,26 @@ const VoiceSessionPage = () => {
         return `${m}:${s}`;
     };
 
+    // Load historical conversation if available
     useEffect(() => {
-        transcriptEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [transcript]);
+        if (!sessionUuid) return;
+        api.get(`/family/sessions/${sessionUuid}/conversation`)
+            .then(res => {
+                if (res.data && res.data.messages) {
+                    setTranscript(prev => {
+                        const existingIds = new Set(prev.map(p => p.id).filter(Boolean));
+                        const newMessages = res.data.messages.filter(m => !existingIds.has(m.id));
+                        const merged = [...newMessages, ...prev];
+                        return merged.sort((a, b) => {
+                            const timeA = typeof a.timestamp === 'number' ? a.timestamp * 1000 : new Date(a.timestamp).getTime();
+                            const timeB = typeof b.timestamp === 'number' ? b.timestamp * 1000 : new Date(b.timestamp).getTime();
+                            return timeA - timeB;
+                        });
+                    });
+                }
+            })
+            .catch(err => console.error('[VoiceSession] Failed to fetch conversation history:', err));
+    }, [sessionUuid]);
 
     useEffect(() => {
         if (sessionState === 'active') {
@@ -204,7 +222,15 @@ const VoiceSessionPage = () => {
 
             case 'transcript':
                 if (msg.speaker === 'child') childCountRef.current += 1;
-                setTranscript(prev => [...prev, { speaker: msg.speaker, text: msg.text, timestamp: msg.timestamp }]);
+                setTranscript(prev => {
+                    if (msg.speaker === 'lara' && prev.some(p => p.speaker === 'lara' && p.text === msg.text)) return prev;
+                    return [...prev, { 
+                        id: `ws-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+                        speaker: msg.speaker, 
+                        text: msg.text, 
+                        timestamp: msg.timestamp 
+                    }];
+                });
                 break;
 
             case 'lara_response': {
@@ -218,7 +244,16 @@ const VoiceSessionPage = () => {
                 moodConfRef.current = newConf;
                 setStrategy(msg.strategy ?? 'neutral');
                 if (msg.mood) moodHistoryRef.current.push(msg.mood);
-                setTranscript(prev => [...prev, { speaker: 'lara', text: msg.text, timestamp: Date.now() / 1000 }]);
+                
+                setTranscript(prev => {
+                    if (prev.some(p => p.speaker === 'lara' && p.text === msg.text)) return prev;
+                    return [...prev, { 
+                        id: `ws-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+                        speaker: 'lara', 
+                        text: msg.text, 
+                        timestamp: Date.now() / 1000 
+                    }];
+                });
                 break;
             }
 
@@ -621,22 +656,11 @@ const VoiceSessionPage = () => {
                     )}
 
                     {/* Transcript scroll */}
-                    <div className="vs-aside__scroll">
-                        {transcript.length === 0 ? (
-                            <div className="vs-aside__empty">
-                                {sessionState === 'waiting' ? 'Press "Start Session" to begin.' : 'Waiting for first turn…'}
-                            </div>
-                        ) : transcript.map((entry, i) => (
-                            <div key={i} className={`vs-bubble vs-bubble--${entry.speaker === 'lara' ? 'lara' : 'child'}`}>
-                                <div className={`vs-bubble__speaker vs-bubble__speaker--${entry.speaker === 'lara' ? 'lara' : 'child'}`}>
-                                    {entry.speaker === 'lara' ? 'LaRa' : 'Child'}
-                                </div>
-                                <div className="vs-bubble__text">
-                                    {entry.text}
-                                </div>
-                            </div>
-                        ))}
-                        <div ref={transcriptEndRef} />
+                    <div className="vs-aside__scroll" style={{ padding: 0 }}>
+                        <ConversationHistory 
+                            messages={transcript} 
+                            sessionState={sessionState} 
+                        />
                     </div>
 
                     {/* Footer */}
