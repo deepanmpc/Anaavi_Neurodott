@@ -1,6 +1,9 @@
 import React from 'react';
 import AnswerChoices from './AnswerChoices';
 import TeachingFeedback from './TeachingFeedback';
+import SessionGlassSurface from '../voice/SessionGlassSurface';
+import { Lightbulb, RotateCw } from 'lucide-react';
+import './teachingPanel.css';
 
 const emojiMap = {
     'star': '⭐',
@@ -55,47 +58,19 @@ const emojiMap = {
 const TeachingPanel = ({ activity, feedback, onAnswer, onHint, onRepeat, disabled }) => {
     if (!activity) {
         return (
-            <div style={{
-                textAlign: 'center',
-                padding: 40,
-                color: '#94a3b8',
-                fontSize: 16,
-                fontWeight: 500,
-                backgroundColor: 'rgba(255,255,255,0.6)',
-                borderRadius: 20,
-                border: '2px dashed #cbd5e1'
-            }}>
+            <div className="tp-waiting">
                 Waiting for the next activity...
             </div>
         );
     }
 
     return (
-        <div style={{
-            backgroundColor: '#ffffff',
-            borderRadius: 24,
-            padding: '32px',
-            boxShadow: '0 10px 40px rgba(148, 163, 184, 0.15)',
-            width: '100%',
-            maxWidth: 800,
-            margin: '0 auto',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center'
-        }}>
+        <SessionGlassSurface className="tp-container" standard>
             {/* Visual Items */}
             {activity.visualItems && activity.visualItems.length > 0 && (
-                <div style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    justifyContent: 'center',
-                    gap: 16,
-                    marginBottom: 32,
-                    minHeight: 80,
-                    alignItems: 'center'
-                }}>
+                <div className="tp-visual-items">
                     {activity.visualItems.map((item, idx) => (
-                        <div key={idx} style={{ fontSize: 64, animation: 'popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards', animationDelay: `${idx * 0.1}s` }}>
+                        <div key={idx} className="tp-visual-item" style={{ animationDelay: `${idx * 0.1}s` }}>
                             {emojiMap[item] || item}
                         </div>
                     ))}
@@ -103,26 +78,19 @@ const TeachingPanel = ({ activity, feedback, onAnswer, onHint, onRepeat, disable
             )}
 
             {activity.activityType === 'COUNT_OBJECTS' && activity.visualItems && activity.visualItems.length > 0 && (
-                <div style={{
-                    fontSize: 13,
-                    fontWeight: 700,
-                    color: '#94a3b8',
-                    marginBottom: 16,
-                    letterSpacing: '0.05em',
-                    textTransform: 'uppercase'
-                }}>
+                <div className="tp-counter-badge">
                     Count the items above!
                 </div>
             )}
 
-            {/* Instruction / Question */}
+            {/* Instruction */}
             <h2 style={{
                 fontSize: 24,
-                fontWeight: 700,
-                color: '#1e293b',
+                fontWeight: 800,
+                color: 'var(--vs-text-primary)',
                 textAlign: 'center',
-                marginBottom: 24,
-                lineHeight: 1.4
+                margin: '0 0 32px 0',
+                maxWidth: 600
             }}>
                 {activity.instruction}
             </h2>
@@ -144,12 +112,13 @@ const TeachingPanel = ({ activity, feedback, onAnswer, onHint, onRepeat, disable
                 <button
                     onClick={() => onHint(activity.activityId)}
                     disabled={disabled || !!feedback}
+                    className="vs-interactive"
                     style={{
                         padding: '12px 24px',
                         backgroundColor: 'transparent',
-                        color: (disabled || !!feedback) ? '#94a3b8' : '#3b82f6',
-                        border: `2px solid ${(disabled || !!feedback) ? '#e2e8f0' : '#bfdbfe'}`,
-                        borderRadius: 12,
+                        color: (disabled || !!feedback) ? 'var(--vs-text-muted)' : 'var(--vs-accent-voice)',
+                        border: `1px solid ${(disabled || !!feedback) ? 'var(--vs-border)' : 'var(--vs-border-glow)'}`,
+                        borderRadius: 8,
                         fontSize: 16,
                         fontWeight: 700,
                         cursor: (disabled || !!feedback) ? 'not-allowed' : 'pointer',
@@ -159,17 +128,18 @@ const TeachingPanel = ({ activity, feedback, onAnswer, onHint, onRepeat, disable
                         transition: 'all 0.2s'
                     }}
                 >
-                    <span style={{ fontSize: 20 }}>💡</span> Hint
+                    <Lightbulb size={20} /> Hint
                 </button>
                 <button
                     onClick={() => onRepeat(activity.activityId)}
                     disabled={disabled}
+                    className="vs-interactive"
                     style={{
                         padding: '12px 24px',
                         backgroundColor: 'transparent',
-                        color: disabled ? '#94a3b8' : '#64748b',
-                        border: `2px solid ${disabled ? '#e2e8f0' : '#cbd5e1'}`,
-                        borderRadius: 12,
+                        color: disabled ? 'var(--vs-text-muted)' : 'var(--vs-text-secondary)',
+                        border: `1px solid ${disabled ? 'var(--vs-border)' : 'var(--vs-border-glow)'}`,
+                        borderRadius: 8,
                         fontSize: 16,
                         fontWeight: 700,
                         cursor: disabled ? 'not-allowed' : 'pointer',
@@ -179,17 +149,10 @@ const TeachingPanel = ({ activity, feedback, onAnswer, onHint, onRepeat, disable
                         transition: 'all 0.2s'
                     }}
                 >
-                    <span style={{ fontSize: 20 }}>🔁</span> Repeat
+                    <RotateCw size={20} /> Repeat
                 </button>
             </div>
-
-            <style>{`
-                @keyframes popIn {
-                    from { transform: scale(0); opacity: 0; }
-                    to { transform: scale(1); opacity: 1; }
-                }
-            `}</style>
-        </div>
+        </SessionGlassSurface>
     );
 };
 

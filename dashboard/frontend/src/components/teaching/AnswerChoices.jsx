@@ -20,27 +20,27 @@ const AnswerChoices = ({ choices, onAnswer, disabled }) => {
                         padding: '16px 32px',
                         fontSize: 24,
                         fontWeight: 700,
-                        backgroundColor: disabled ? '#f1f5f9' : '#ffffff',
-                        color: disabled ? '#94a3b8' : '#1e293b',
-                        border: `2px solid ${disabled ? '#e2e8f0' : '#cbd5e1'}`,
-                        borderRadius: 16,
+                        backgroundColor: disabled ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.06)',
+                        color: disabled ? 'var(--vs-text-muted)' : 'var(--vs-text-primary)',
+                        border: `1px solid ${disabled ? 'var(--vs-border)' : 'var(--vs-border-glow)'}`,
+                        borderRadius: 8,
                         cursor: disabled ? 'not-allowed' : 'pointer',
-                        boxShadow: disabled ? 'none' : '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+                        boxShadow: 'none',
                         transition: 'all 0.2s ease',
-                        minWidth: 120
+                        minWidth: 100
                     }}
                     onMouseOver={(e) => {
                         if (!disabled) {
                             e.target.style.transform = 'translateY(-2px)';
-                            e.target.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.1)';
-                            e.target.style.borderColor = '#94a3b8';
+                            e.target.style.borderColor = 'var(--vs-accent-voice)';
+                            e.target.style.boxShadow = '0 0 16px rgba(34, 211, 238, 0.15)';
                         }
                     }}
                     onMouseOut={(e) => {
                         if (!disabled) {
                             e.target.style.transform = 'none';
-                            e.target.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
-                            e.target.style.borderColor = '#cbd5e1';
+                            e.target.style.borderColor = 'var(--vs-border-glow)';
+                            e.target.style.boxShadow = 'none';
                         }
                     }}
                 >

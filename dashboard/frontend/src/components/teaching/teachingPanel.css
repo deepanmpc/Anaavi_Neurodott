@@ -1,0 +1,104 @@
+/* teachingPanel.css */
+
+.tp-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.tp-waiting {
+  text-align: center;
+  padding: 40px;
+  color: var(--vs-text-muted);
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 12px;
+  border: 2px dashed var(--vs-border);
+  width: 100%;
+}
+
+.tp-visual-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  min-height: 80px;
+  align-items: center;
+}
+
+.tp-visual-item {
+  font-size: 64px;
+  animation: tp-pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+}
+
+.tp-counter-badge {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vs-text-muted);
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tp-feedback-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 16px 24px;
+  margin-top: 20px;
+  animation: tp-slide-up 0.3s ease-out forwards;
+  max-width: 600px;
+  margin: 20px auto 0;
+  border: 1px solid var(--vs-border);
+  background: var(--vs-surface);
+}
+
+.tp-feedback-container--hint {
+  border-color: rgba(34, 211, 238, 0.3);
+  background: rgba(34, 211, 238, 0.05);
+  color: var(--vs-accent-voice);
+}
+
+.tp-feedback-container--correct {
+  border-color: rgba(52, 211, 153, 0.3);
+  background: rgba(52, 211, 153, 0.05);
+  color: var(--vs-accent-success);
+}
+
+.tp-feedback-container--incorrect {
+  border-color: rgba(251, 191, 36, 0.3);
+  background: rgba(251, 191, 36, 0.05);
+  color: var(--vs-accent-warning);
+}
+
+.tp-feedback-icon {
+  font-size: 32px;
+}
+
+.tp-feedback-text {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Animations */
+@keyframes tp-pop-in {
+  0% { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes tp-slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-visual-item, .tp-feedback-container {
+    animation: none !important;
+  }
+}

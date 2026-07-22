@@ -1,6 +1,6 @@
 import React from 'react';
 
-const LaraAvatar = ({ state }) => {
+const LaraAvatar = ({ state, hideText = false }) => {
     // Abstract representation mapping
     let animationClass = "";
     
@@ -30,12 +30,14 @@ const LaraAvatar = ({ state }) => {
             </div>
             
             {/* Status Text (Subtle) */}
-            <div className="mt-6 text-sm font-medium text-slate-400 tracking-widest uppercase transition-opacity duration-500">
-                {state === 'idle' && 'Ready'}
-                {state === 'listening' && 'Listening...'}
-                {state === 'thinking' && 'Thinking...'}
-                {state === 'speaking' && 'Speaking'}
-            </div>
+            {!hideText && (
+                <div className="mt-6 text-sm font-medium text-slate-400 tracking-widest uppercase transition-opacity duration-500">
+                    {state === 'idle' && 'Ready'}
+                    {state === 'listening' && 'Listening...'}
+                    {state === 'thinking' && 'Thinking...'}
+                    {state === 'speaking' && 'Speaking'}
+                </div>
+            )}
         </div>
     );
 };
