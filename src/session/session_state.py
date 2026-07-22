@@ -103,6 +103,7 @@ class SessionState:
     # Manager references (for end-of-session aggregation)
     reinforcement_manager: Optional[object] = field(default=None, repr=False)
     learning_manager: Optional[object] = field(default=None, repr=False)
+    teaching_engine: Optional[object] = field(default=None, repr=False)
 
     # Live vision state
     vision_presence: bool = False
@@ -134,6 +135,7 @@ class SessionState:
         self.session_db_id = None
         self.reinforcement_manager = None
         self.learning_manager = None
+        self.teaching_engine = None
         with self.vision_lock:
             self.vision_presence = False
             self.vision_attention = "UNKNOWN"
@@ -480,6 +482,14 @@ class SessionState:
             "challenging_moments": self.consecutive_frustration
         }
 
+        # Teaching Stats
+        teaching_metrics = []
+        if self.teaching_engine and hasattr(self.teaching_engine, 'state'):
+            try:
+                teaching_metrics = self.teaching_engine.state.get_progress_summary()
+            except Exception as e:
+                logging.warning(f"[SessionState] Failed to get teaching metrics: {e}")
+
         # Timeline
         timeline = []
         if self.vision_history:
@@ -503,6 +513,7 @@ class SessionState:
             "voice": voice_stats,
             "emotional": emotional_stats,
             "learning": self.learning_manager.get_session_metrics() if self.learning_manager else [],
+            "teaching": teaching_metrics,
             "reinforcement": self.reinforcement_manager.get_session_metrics() if self.reinforcement_manager else [],
             "activities": self._get_activities_from_learning(),
             "difficulty_trajectory": self.difficulty_trajectory,

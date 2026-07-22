@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 public class SessionEndRequest {
     private String sessionUuid;
     private String childIdHashed;
+    private Long childId;
     private Integer durationSeconds;
     private Double avgMoodConfidence;
     private Integer totalInterventions;

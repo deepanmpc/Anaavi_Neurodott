@@ -10,4 +10,8 @@ import java.util.List;
 public interface SessionDifficultyTrajectoryRepository extends JpaRepository<SessionDifficultyTrajectory, Long> {
 
     List<SessionDifficultyTrajectory> findBySessionIdOrderByTurnNumberAsc(Long sessionId);
+
+    @org.springframework.data.jpa.repository.Modifying
+    @org.springframework.data.jpa.repository.Query("DELETE FROM SessionDifficultyTrajectory d WHERE d.session.id = :sessionId")
+    void deleteBySessionId(@org.springframework.data.repository.query.Param("sessionId") Long sessionId);
 }

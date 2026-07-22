@@ -12,6 +12,9 @@ import { useParams, useNavigate } from 'react-router-dom';
 import LaraAvatar from '../../components/voice/LaraAvatar';
 import ListeningIndicator from '../../components/voice/ListeningIndicator';
 import ThinkingIndicator from '../../components/voice/ThinkingIndicator';
+import api from '../../services/api';
+import TeachingPanel from '../../components/teaching/TeachingPanel';
+import TopicProgressStrip from '../../components/teaching/TopicProgressStrip';
 
 const WS_URL = 'ws://localhost:8765';
 const RECONNECT_DELAY_MS = 2000;
@@ -64,6 +67,14 @@ const VoiceSessionPage = () => {
     const [visionState, setVisionState]   = useState(null);
     const [visionAlert, setVisionAlert]   = useState(null);
     const [lastGesture, setLastGesture]   = useState(null);
+    
+    // Teaching states
+    const [currentActivity, setCurrentActivity] = useState(null);
+    const [teachingFeedback, setTeachingFeedback] = useState(null);
+    const [teachingTopic, setTeachingTopic] = useState(null);
+    const [teachingDifficulty, setTeachingDifficulty] = useState(1);
+    const [teachingMastery, setTeachingMastery] = useState(0);
+    const [syncPending, setSyncPending] = useState(false);
 
     const wsRef               = useRef(null);
     const reconnectTimeoutRef = useRef(null);
@@ -83,6 +94,8 @@ const VoiceSessionPage = () => {
     const moodConfRef         = useRef(0.0);
     const visionAlertTimerRef = useRef(null);
     const gestureTimerRef     = useRef(null);
+    const lastTeachingTopicRef = useRef(null);
+    const lastTeachingMasteryRef = useRef(0);
 
     const formatDuration = (secs) => {
         const m = Math.floor(secs / 60).toString().padStart(2, '0');
@@ -123,6 +136,8 @@ const VoiceSessionPage = () => {
             laraResponses: laraCountRef.current,
             childUtterances: childCountRef.current,
             moodBreakdown: moodCounts,
+            teachingTopic: lastTeachingTopicRef.current,
+            teachingMastery: lastTeachingMasteryRef.current,
         };
     }, []);
 
@@ -140,20 +155,13 @@ const VoiceSessionPage = () => {
         setShowSummary(true);
 
         try {
-            const token = localStorage.getItem('token');
-            await fetch('/api/family/session/end', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': token ? `Bearer ${token}` : ''
-                },
-                body: JSON.stringify({
-                    sessionUuid: sessionUuid,
-                    childIdHashed: childId,
-                    durationSeconds: s.duration,
-                    avgMoodConfidence: moodConfRef.current,
-                    totalInterventions: s.laraResponses
-                })
+            await api.post('/family/session/end', {
+                sessionUuid: sessionUuid,
+                childId: parseInt(childId, 10) || null,
+                childIdHashed: childId,
+                durationSeconds: s.duration,
+                avgMoodConfidence: moodConfRef.current,
+                totalInterventions: s.laraResponses
             });
         } catch (err) {
             console.error('[VoiceSession] Persistence Error:', err);
@@ -257,6 +265,87 @@ const VoiceSessionPage = () => {
                 console.error('[LaRa Bridge] Pipeline error:', msg.message);
                 break;
 
+            case 'teaching_topic_selected':
+                setTeachingTopic(msg.topic);
+                lastTeachingTopicRef.current = msg.topic;
+                setTeachingDifficulty(msg.difficulty);
+                setTeachingMastery(msg.masteryPercentage);
+                lastTeachingMasteryRef.current = msg.masteryPercentage;
+                setTeachingFeedback(null);
+                setCurrentActivity(null);
+                break;
+
+            case 'teaching_activity_started':
+                setCurrentActivity({
+                    activityId: msg.activityId,
+                    topic: msg.topic,
+                    curriculumArea: msg.curriculumArea,
+                    difficulty: msg.difficulty,
+                    activityType: msg.activityType,
+                    instruction: msg.instruction,
+                    visualItems: msg.visualItems,
+                    choices: msg.choices
+                });
+                setTeachingTopic(msg.topic);
+                setTeachingDifficulty(msg.difficulty);
+                setTeachingMastery(msg.masteryPercentage);
+                setTeachingFeedback(null); // clear old feedback
+                break;
+
+            case 'teaching_feedback':
+                setTeachingFeedback({ message: msg.message, isCorrect: msg.correct });
+                break;
+
+            case 'teaching_topic_introduction':
+                setSpeechText(msg.message);
+                break;
+
+            case 'teaching_hint_used':
+                setTeachingFeedback({ message: msg.hint, isCorrect: null, isHint: true });
+                break;
+
+            case 'teaching_no_curriculum':
+                setSpeechText(msg.message || "No topics assigned yet. Ask your teacher to set some up!");
+                setCurrentActivity(null);
+                setTeachingTopic(null);
+                break;
+
+            case 'teaching_session_ended':
+                setCurrentActivity(null);
+                setTeachingFeedback(null);
+                setTeachingTopic(null);
+                break;
+
+            case 'teaching_answer_received':
+                // Visual acknowledgment that answer was received
+                break;
+
+            case 'teaching_difficulty_changed':
+                setTeachingDifficulty(msg.newDifficulty);
+                break;
+
+            case 'teaching_progress_updated':
+                setTeachingMastery(msg.masteryPercentage);
+                lastTeachingMasteryRef.current = msg.masteryPercentage;
+                if (msg.syncPending !== undefined) setSyncPending(msg.syncPending);
+                break;
+
+            case 'teaching_topic_mastered':
+                setTeachingTopic(null);
+                setCurrentActivity(null);
+                setTeachingFeedback(null);
+                break;
+
+            case 'teaching_next_topic':
+                setTeachingTopic(msg.topic);
+                lastTeachingTopicRef.current = msg.topic;
+                setTeachingDifficulty(msg.difficulty);
+                setTeachingMastery(msg.masteryPercentage);
+                lastTeachingMasteryRef.current = msg.masteryPercentage;
+                setTeachingFeedback(null);
+                setCurrentActivity(null);
+                break;
+
             default: break;
         }
     }, [endSession]);
@@ -317,6 +406,34 @@ const VoiceSessionPage = () => {
             wsRef.current.send(JSON.stringify({ type }));
     };
 
+    const handleTeachingAnswer = (activityId, answer) => {
+        if (wsRef.current?.readyState === WebSocket.OPEN) {
+            wsRef.current.send(JSON.stringify({
+                type: 'teaching_answer',
+                activityId,
+                answer
+            }));
+        }
+    };
+
+    const handleTeachingHint = (activityId) => {
+        if (wsRef.current?.readyState === WebSocket.OPEN) {
+            wsRef.current.send(JSON.stringify({
+                type: 'teaching_hint',
+                activityId
+            }));
+        }
+    };
+
+    const handleTeachingRepeat = (activityId) => {
+        if (wsRef.current?.readyState === WebSocket.OPEN) {
+            wsRef.current.send(JSON.stringify({
+                type: 'teaching_repeat',
+                activityId
+            }));
+        }
+    };
+
     const resetCounters = () => {
         moodHistoryRef.current = [];
         difficultyPeakRef.current = 2;
@@ -343,16 +460,25 @@ const VoiceSessionPage = () => {
         setVisionState(null);
         setVisionAlert(null);
         setLastGesture(null);
+        setCurrentActivity(null);
+        setTeachingFeedback(null);
+        setTeachingTopic(null);
+        setTeachingDifficulty(1);
+        setTeachingMastery(0);
+        setSyncPending(false);
         clearTimeout(visionAlertTimerRef.current);
         clearTimeout(gestureTimerRef.current);
         setSessionState('starting');
-        sendCommand('session_start');
+        if (wsRef.current?.readyState === WebSocket.OPEN)
+            wsRef.current.send(JSON.stringify({
+                type: 'session_start',
+                child_id: parseInt(childId, 10) || childId,
+                session_uuid: sessionUuid,
+            }));
     };
 
     const handleStopSession = () => {
-        // Send stop to Python — also end locally immediately so UI is responsive
         sendCommand('session_stop');
-        endSession();
     };
 
     const statusColors = { connecting: '#f59e0b', connected: '#10b981', disconnected: '#ef4444', error: '#ef4444' };
@@ -569,6 +695,22 @@ const VoiceSessionPage = () => {
                     </div>
                 )}
 
+                {/* Teaching Panel */}
+                {sessionState === 'active' && (
+                    <div style={{ width: '100%', maxWidth: 800, marginTop: 16 }}>
+                        {teachingTopic || currentActivity ? (
+                            <TeachingPanel 
+                                activity={currentActivity}
+                                feedback={teachingFeedback}
+                                onAnswer={handleTeachingAnswer}
+                                onHint={handleTeachingHint}
+                                onRepeat={handleTeachingRepeat}
+                                disabled={sessionState !== 'active'}
+                            />
+                        ) : null}
+                    </div>
+                )}
+
                 {/* Control buttons */}
                 <div style={{ flexShrink: 0 }}>
                     {(sessionState === 'waiting' || sessionState === 'ended') && (
@@ -629,6 +771,18 @@ const VoiceSessionPage = () => {
                         {sessionState === 'active' ? 'Live' : sessionState === 'starting' ? 'Starting…' : sessionState === 'ended' ? 'Ended' : 'Waiting'}
                     </div>
                 </div>
+
+                {/* Topic Progress Strip */}
+                {sessionState === 'active' && teachingTopic && (
+                    <div style={{ padding: '12px 14px', borderBottom: '1px solid #f1f5f9' }}>
+                        <TopicProgressStrip 
+                            topic={teachingTopic} 
+                            difficulty={teachingDifficulty} 
+                            masteryPercentage={teachingMastery} 
+                            syncPending={syncPending}
+                        />
+                    </div>
+                )}
 
                 {/* Transcript scroll */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 9 }}>
@@ -720,6 +874,20 @@ const VoiceSessionPage = () => {
                                 </div>
                             ))}
                         </div>
+
+                        {/* Teaching stats */}
+                        {summary.teachingTopic && (
+                            <div style={{ background: '#f0fdf4', borderRadius: 12, padding: '14px 16px', marginBottom: 20, border: '1px solid #bbf7d0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <div>
+                                    <div style={{ fontSize: 10, fontWeight: 700, color: '#166534', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 4 }}>Curriculum Focus</div>
+                                    <div style={{ fontSize: 16, fontWeight: 800, color: '#14532d' }}>{summary.teachingTopic}</div>
+                                </div>
+                                <div style={{ textAlign: 'right' }}>
+                                    <div style={{ fontSize: 10, fontWeight: 700, color: '#166534', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 4 }}>Mastery Achieved</div>
+                                    <div style={{ fontSize: 16, fontWeight: 800, color: '#14532d' }}>{summary.teachingMastery}%</div>
+                                </div>
+                            </div>
+                        )}
 
                         {/* Mood breakdown */}
                         <div style={{ background: '#f8fafc', borderRadius: 12, padding: '14px 16px', marginBottom: 20, border: '1px solid #f1f5f9' }}>

@@ -4,6 +4,7 @@ import Sidebar from '../components/Sidebar';
 import { getStoredUser } from '../services/authService';
 import api from '../services/api';
 import ChildSwitcher from '../components/dashboard/ChildSwitcher';
+import TopicMasteryCards from '../components/teaching/TopicMasteryCards';
 
 // ─── Helpers ────────────────────────────────────
 function ProgressBar({ value, variant = 'primary' }) {
@@ -505,6 +506,11 @@ export default function FamilyDashboard() {
                         <SessionSummaryCard data={session} />
                         <EmotionalCard data={emotional} />
                         <EngagementCard data={engagement} />
+                    </div>
+                    
+                    <div style={{ marginTop: 24 }}>
+                        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: 16 }}>Learning Progress</div>
+                        <TopicMasteryCards childId={childId} isFamilyView={true} />
                     </div>
                 </div>
             </main>
