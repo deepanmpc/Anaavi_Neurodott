@@ -64,7 +64,7 @@ export default function AdminAlertMonitoring() {
                     <select 
                         value={filter.severity} 
                         onChange={(e) => setFilter({ ...filter, severity: e.target.value })}
-                        style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '13px' }}
+                        style={{ padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--color-border)', fontSize: '13px' }}
                     >
                         <option value="">All Severities</option>
                         <option value="CRITICAL">Critical</option>
@@ -76,24 +76,24 @@ export default function AdminAlertMonitoring() {
 
             <div className="alert-stack">
                 {alerts.map(alert => (
-                    <article key={alert.id} className="clinical-panel" style={{ marginBottom: '16px', borderLeft: `4px solid ${alert.severity === 'CRITICAL' ? '#ef4444' : alert.severity === 'WARNING' ? '#f59e0b' : '#3b82f6'}` }}>
+                    <article key={alert.id} className="clinical-panel" style={{ marginBottom: '16px', borderLeft: `4px solid ${alert.severity === 'CRITICAL' ? 'var(--color-danger)' : alert.severity === 'WARNING' ? 'var(--color-warning)' : 'var(--color-primary)'}` }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                             <div style={{ display: 'flex', gap: '16px' }}>
                                 <div style={{ 
                                     width: '40px', 
                                     height: '40px', 
                                     borderRadius: '10px', 
-                                    background: alert.severity === 'CRITICAL' ? '#fef2f2' : alert.severity === 'WARNING' ? '#fffbeb' : '#f0f9ff',
+                                    background: alert.severity === 'CRITICAL' ? 'var(--color-danger-light)' : alert.severity === 'WARNING' ? 'var(--color-warning-light)' : 'var(--color-primary-light)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center'
                                 }}>
-                                    <AlertTriangle size={20} color={alert.severity === 'CRITICAL' ? '#ef4444' : alert.severity === 'WARNING' ? '#f59e0b' : '#3b82f6'} />
+                                    <AlertTriangle size={20} color={alert.severity === 'CRITICAL' ? 'var(--color-danger)' : alert.severity === 'WARNING' ? 'var(--color-warning)' : 'var(--color-primary)'} />
                                 </div>
                                 <div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                         <h4 style={{ fontSize: '15px', fontWeight: 700 }}>{alert.alertType}</h4>
-                                        <span style={{ fontSize: '10px', fontWeight: 800, padding: '2px 6px', borderRadius: '4px', background: '#f1f5f9' }}>{alert.severity}</span>
+                                        <span style={{ fontSize: '10px', fontWeight: 800, padding: '2px 6px', borderRadius: '4px', background: 'var(--color-bg)' }}>{alert.severity}</span>
                                     </div>
                                     <p style={{ fontSize: '13px', color: 'var(--color-text-muted)', marginTop: '4px' }}>{alert.message}</p>
                                     <div style={{ display: 'flex', gap: '16px', marginTop: '12px' }}>
@@ -109,7 +109,7 @@ export default function AdminAlertMonitoring() {
                             {!alert.resolved && (
                                 <button 
                                     onClick={() => handleResolve(alert.id)}
-                                    style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: '#10b981', padding: '8px 12px', borderRadius: '8px', border: '1px solid #d1fae5' }}
+                                    style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: 'var(--color-accent)', padding: '8px 12px', borderRadius: '8px', border: '1px solid var(--color-accent-light)' }}
                                 >
                                     <CheckCircle2 size={14} /> Resolve
                                 </button>

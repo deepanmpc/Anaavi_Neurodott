@@ -51,8 +51,8 @@ export default function AdminModelEvaluation() {
                     <div style={{ width: '100%', height: '300px', marginTop: '24px' }}>
                         <ResponsiveContainer width="100%" height="100%">
                             <RadarChart cx="50%" cy="50%" outerRadius="80%" data={radarData}>
-                                <PolarGrid stroke="#e2e8f0" />
-                                <PolarAngleAxis dataKey="subject" tick={{ fontSize: 12, fill: '#64748b', fontWeight: 600 }} />
+                                <PolarGrid stroke="var(--color-border)" />
+                                <PolarAngleAxis dataKey="subject" tick={{ fontSize: 12, fill: 'var(--color-text-secondary)', fontWeight: 600 }} />
                                 <Radar
                                     name="LaRa Core"
                                     dataKey="A"
@@ -70,12 +70,12 @@ export default function AdminModelEvaluation() {
                     <div style={{ width: '100%', height: '300px', marginTop: '24px' }}>
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={evaluation?.roc_curve || []}>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-border)" />
                                 <XAxis dataKey="fpr" label={{ value: 'False Positive Rate', position: 'insideBottom', offset: -5, fontSize: 10 }} axisLine={false} tickLine={false} tick={{ fontSize: 10 }} />
                                 <YAxis label={{ value: 'True Positive Rate', angle: -90, position: 'insideLeft', fontSize: 10 }} axisLine={false} tickLine={false} tick={{ fontSize: 10 }} />
                                 <Tooltip />
                                 <Line type="monotone" dataKey="tpr" stroke="var(--color-green)" strokeWidth={3} dot={false} />
-                                <Line type="dashed" dataKey="fpr" stroke="#94a3b8" strokeDasharray="5 5" dot={false} />
+                                <Line type="dashed" dataKey="fpr" stroke="var(--color-text-muted)" strokeDasharray="5 5" dot={false} />
                             </LineChart>
                         </ResponsiveContainer>
                     </div>

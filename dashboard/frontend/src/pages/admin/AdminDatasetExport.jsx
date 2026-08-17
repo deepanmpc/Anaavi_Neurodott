@@ -55,7 +55,7 @@ export default function AdminDatasetExport() {
                     </div>
 
                     {lastExport && (
-                        <div style={{ marginTop: '24px', padding: '12px', background: '#f0f9ff', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: '#0369a1' }}>
+                        <div style={{ marginTop: '24px', padding: '12px', background: 'var(--color-primary-light)', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--color-primary-dark)' }}>
                             <CheckCircle size={14} /> Last successful export: {lastExport}
                         </div>
                     )}

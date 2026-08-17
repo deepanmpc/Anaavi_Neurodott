@@ -27,7 +27,7 @@ const MOOD_COLORS = {
 
 const ATTENTION_COLORS = {
   FOCUSED: 'var(--color-accent)',
-  DISTRACTED: '#f59e0b',
+  DISTRACTED: 'var(--color-warning)',
   ABSENT: 'var(--color-danger)',
   UNKNOWN: 'var(--color-text-muted)',
 };

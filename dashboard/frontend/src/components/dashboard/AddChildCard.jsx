@@ -16,7 +16,7 @@ export default function AddChildCard({ onClick }) {
                 transition: 'background 0.2s, border-color 0.2s'
             }}
             onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(14, 165, 233, 0.05)';
+                e.currentTarget.style.background = 'rgba(47, 111, 228, 0.05)';
                 e.currentTarget.style.borderColor = 'var(--color-primary)';
             }}
             onMouseLeave={(e) => {

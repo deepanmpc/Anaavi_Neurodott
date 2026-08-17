@@ -7,9 +7,9 @@ export default function ChildCard({ child }) {
 
     const getBadgeStyle = (badge) => {
         if (!badge) return {};
-        if (badge === 'Doing Well') return { background: '#dcfce7', color: '#16a34a', border: '1px solid #bbf7d0' };
-        if (badge === 'Steady Progress') return { background: '#fef9c3', color: '#ca8a04', border: '1px solid #fde68a' };
-        return { background: '#fecaca', color: '#dc2626', border: '1px solid #fca5a5' };
+        if (badge === 'Doing Well') return { background: 'var(--color-accent-light)', color: '#059669', border: '1px solid #bbf7d0' };
+        if (badge === 'Steady Progress') return { background: 'var(--color-warning-light)', color: '#b45309', border: '1px solid #fde68a' };
+        return { background: 'var(--color-danger-light)', color: '#dc2626', border: '1px solid #fca5a5' };
     };
 
     return (
@@ -102,8 +102,8 @@ export default function ChildCard({ child }) {
                                 transition: 'color 0.2s, background 0.2s'
                             }}
                             onMouseEnter={(e) => {
-                                e.currentTarget.style.color = '#ef4444';
-                                e.currentTarget.style.background = '#fee2e2';
+                                e.currentTarget.style.color = 'var(--color-danger)';
+                                e.currentTarget.style.background = 'var(--color-danger-light)';
                             }}
                             onMouseLeave={(e) => {
                                 e.currentTarget.style.color = 'var(--color-text-muted)';

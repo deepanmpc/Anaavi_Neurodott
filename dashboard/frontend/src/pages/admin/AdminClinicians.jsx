@@ -113,7 +113,7 @@ export default function AdminClinicians() {
                         <div style={{ overflowX: 'auto' }}>
                             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                                 <thead>
-                                    <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+                                    <tr style={{ background: 'var(--color-bg)', borderBottom: '1px solid var(--color-border)' }}>
                                         <th style={{ padding: '12px 24px', fontSize: '13px', fontWeight: 600, color: 'var(--color-text-muted)' }}>Practitioner</th>
                                         <th style={{ padding: '12px 24px', fontSize: '13px', fontWeight: 600, color: 'var(--color-text-muted)' }}>Contact Info</th>
                                         <th style={{ padding: '12px 24px', fontSize: '13px', fontWeight: 600, color: 'var(--color-text-muted)' }}>Applied on</th>
@@ -128,10 +128,10 @@ export default function AdminClinicians() {
                                             : 'N/A';
 
                                         return (
-                                            <tr key={clinician.id} style={{ borderBottom: index === clinicians.length - 1 ? 'none' : '1px solid #f1f5f9', transition: 'background 0.2s' }}>
+                                            <tr key={clinician.id} style={{ borderBottom: index === clinicians.length - 1 ? 'none' : '1px solid var(--color-border)', transition: 'background 0.2s' }}>
                                                 <td style={{ padding: '16px 24px' }}>
                                                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                                                        <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#e0f2fe', color: '#0369a1', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '14px' }}>
+                                                        <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--color-primary-light)', color: 'var(--color-primary-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '14px' }}>
                                                             {initials}
                                                         </div>
                                                         <div>
@@ -145,7 +145,7 @@ export default function AdminClinicians() {
                                                     <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '2px' }}>Pending Verification</div>
                                                 </td>
                                                 <td style={{ padding: '16px 24px', fontSize: '14px', color: 'var(--color-text-primary)' }}>
-                                                    <div style={{ display: 'inline-flex', padding: '4px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '16px', fontSize: '12px', fontWeight: 600, color: 'var(--color-text-muted)' }}>
+                                                    <div style={{ display: 'inline-flex', padding: '4px 10px', background: 'var(--color-bg)', border: '1px solid var(--color-border)', borderRadius: '16px', fontSize: '12px', fontWeight: 600, color: 'var(--color-text-muted)' }}>
                                                         {formattedDate}
                                                     </div>
                                                 </td>
@@ -155,13 +155,13 @@ export default function AdminClinicians() {
                                                             onClick={() => handleApprove(clinician.id)}
                                                             title="Approve"
                                                             style={{ 
-                                                                background: '#d1fae5', border: 'none', cursor: 'pointer', 
+                                                                background: 'var(--color-accent-light)', border: 'none', cursor: 'pointer', 
                                                                 color: '#065f46', display: 'flex', alignItems: 'center', gap: '6px',
                                                                 padding: '6px 12px', borderRadius: '6px', fontWeight: 600, fontSize: '13px',
                                                                 transition: 'all 0.15s ease'
                                                             }}
                                                             onMouseOver={(e) => e.currentTarget.style.background = '#a7f3d0'}
-                                                            onMouseOut={(e) => e.currentTarget.style.background = '#d1fae5'}
+                                                            onMouseOut={(e) => e.currentTarget.style.background = 'var(--color-accent-light)'}
                                                         >
                                                             <CheckCircle size={16} /> Approve
                                                         </button>
@@ -169,13 +169,13 @@ export default function AdminClinicians() {
                                                             onClick={() => handleReject(clinician.id)}
                                                             title="Reject"
                                                             style={{ 
-                                                                background: '#fee2e2', border: 'none', cursor: 'pointer', 
+                                                                background: 'var(--color-danger-light)', border: 'none', cursor: 'pointer', 
                                                                 color: '#991b1b', display: 'flex', alignItems: 'center', gap: '6px',
                                                                 padding: '6px 12px', borderRadius: '6px', fontWeight: 600, fontSize: '13px',
                                                                 transition: 'all 0.15s ease'
                                                             }}
                                                             onMouseOver={(e) => e.currentTarget.style.background = '#fecaca'}
-                                                            onMouseOut={(e) => e.currentTarget.style.background = '#fee2e2'}
+                                                            onMouseOut={(e) => e.currentTarget.style.background = 'var(--color-danger-light)'}
                                                         >
                                                             <XCircle size={16} /> Reject
                                                         </button>

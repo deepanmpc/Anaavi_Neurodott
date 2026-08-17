@@ -116,9 +116,9 @@ function EmotionalCard({ data }) {
 
     const moodColors = {
         Happy: '#f59e0b',
-        Calm: '#3b82f6',
-        Focused: '#8b5cf6',
-        Anxious: '#ef4444',
+        Calm: 'var(--color-primary)',
+        Focused: 'var(--color-secondary)',
+        Anxious: 'var(--color-danger)',
         Frustrated: '#f97316',
     };
 
@@ -376,15 +376,20 @@ export default function FamilyDashboard() {
             <Sidebar activeItem={activeNav} onNavClick={setActiveNav} />
 
             <main className="dashboard-main">
-                <div className="dashboard-header">
-                    <div className="dashboard-header-top">
+                <div className="dashboard-container">
+                    {/* 1 · Introduction */}
+                    <div className="page-intro">
                         <div>
-                            <div className="dashboard-greeting">
-                                {greeting}, <span>{user?.name?.split(' ')[0] || 'there'}</span> 👋
-                            </div>
-                            <div className="dashboard-date">{dateStr}</div>
+                            <div className="eyebrow">Family Dashboard</div>
+                            <h1 className="page-title">
+                                {greeting}, {user?.name?.split(' ')[0] || 'there'}
+                            </h1>
+                            <p className="page-subtitle">
+                                {dateStr}
+                                {child ? ` · Here's how ${child.name}'s week is going` : ''}
+                            </p>
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                        <div className="page-intro-actions">
                             <ChildSwitcher currentChildId={childId} />
                             <div className="date-picker">
                                 <span>Today, {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
@@ -395,123 +400,146 @@ export default function FamilyDashboard() {
                         </div>
                     </div>
 
-                    {/* Child Header Card */}
+                    {error && (
+                        <div className="error-message" style={{ marginBottom: 20 }}>{error}</div>
+                    )}
+
+                    {/* 2 · Current state */}
                     {loading ? (
-                        <div className="child-header-card">
-                            <div className="child-avatar">...</div>
-                            <div className="child-info">
-                                <div className="skeleton" style={{ height: 24, width: 200, marginBottom: 8, background: 'rgba(255,255,255,0.2)' }} />
-                                <div className="skeleton" style={{ height: 14, width: 300, background: 'rgba(255,255,255,0.15)' }} />
+                        <div className="child-hero">
+                            <div className="child-hero__identity">
+                                <div className="child-avatar">...</div>
+                                <div style={{ flex: 1 }}>
+                                    <div className="skeleton" style={{ height: 22, width: 200, marginBottom: 10 }} />
+                                    <div className="skeleton" style={{ height: 14, width: 280 }} />
+                                </div>
                             </div>
                         </div>
                     ) : child ? (
-                        <div className="child-header-card">
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 20, flex: 1 }}>
+                        <section className="child-hero">
+                            <div className="child-hero__identity">
                                 <div className="child-avatar">
                                     {child.name?.charAt(0) || 'A'}
                                 </div>
-                                <div className="child-info">
-                                    <div className="child-name">{child.name}</div>
-                                    <div className="child-meta">
-                                        <span className="child-meta-item">
+                                <div>
+                                    <div className="child-hero__name">{child.name}</div>
+                                    <div className="child-hero__meta">
+                                        <span className="child-hero__meta-item">
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" /></svg>
                                             Age {child.age} · {child.gradeLevel}
                                         </span>
-                                        <span className="child-meta-item" style={{ color: child.therapistAssigned === 'None Assigned' ? '#ef4444' : 'inherit', fontWeight: child.therapistAssigned === 'None Assigned' ? 600 : 400 }}>
+                                        <span className="child-hero__meta-item" style={{ color: child.therapistAssigned === 'None Assigned' ? 'var(--rose)' : 'inherit', fontWeight: child.therapistAssigned === 'None Assigned' ? 600 : 400 }}>
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" /></svg>
                                             {child.therapistAssigned === 'None Assigned' ? 'Clinician Not Assigned' : child.therapistAssigned}
                                         </span>
-                                        <span className="child-meta-item">
+                                        <span className="child-hero__meta-item">
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
                                             Last session: {child.lastSessionTime}
                                         </span>
                                     </div>
+                                    {child.currentFocus && (
+                                        <div className="child-hero__focus">Focus: {child.currentFocus}</div>
+                                    )}
                                 </div>
                             </div>
 
-                            <div className="child-header-stats">
-                                <div className="child-stat">
-                                    <div className="child-stat-value">{session?.totalSessionsThisWeek || 0}</div>
-                                    <div className="child-stat-label">This Week</div>
+                            <div className="child-hero__stats">
+                                <div className="child-hero__stat">
+                                    <div className="child-hero__stat-value">{session?.totalSessionsThisWeek || 0}</div>
+                                    <div className="child-hero__stat-label">This Week</div>
                                 </div>
-                                <div className="child-stat">
-                                    <div className="child-stat-value">{emotional?.overallMoodScore || '--'}</div>
-                                    <div className="child-stat-label">Mood Score</div>
+                                <div className="child-hero__stat">
+                                    <div className="child-hero__stat-value">{emotional?.overallMoodScore || '--'}</div>
+                                    <div className="child-hero__stat-label">Mood Score</div>
                                 </div>
-                                <div className="child-stat">
-                                    <div className="child-stat-value">{engagement?.focusScore || '--'}</div>
-                                    <div className="child-stat-label">Focus Score</div>
+                                <div className="child-hero__stat">
+                                    <div className="child-hero__stat-value">{engagement?.focusScore || '--'}</div>
+                                    <div className="child-hero__stat-label">Focus Score</div>
                                 </div>
                             </div>
 
-                            <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                            <div className="child-hero__actions">
+                                <button
+                                    className="btn btn-primary"
+                                    onClick={() => setActiveNav('session')}
+                                >
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <polygon points="10,8 16,12 10,16" />
+                                    </svg>
+                                    Start Session
+                                </button>
                                 <button
                                     className="btn btn-secondary"
                                     disabled={!activeSessionUuid}
-                                    style={{
-                                        padding: '12px 24px',
-                                        fontSize: 14,
-                                        fontWeight: 800,
-                                        borderRadius: 12,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: 10,
-                                        background: activeSessionUuid ? '#2563eb' : '#f1f5f9',
-                                        color: activeSessionUuid ? 'white' : '#94a3b8',
-                                        border: activeSessionUuid ? 'none' : '1px solid #e2e8f0',
-                                        cursor: activeSessionUuid ? 'pointer' : 'not-allowed',
-                                        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                        boxShadow: activeSessionUuid ? '0 8px 24px rgba(37, 99, 235, 0.35)' : 'none',
-                                        animation: activeSessionUuid ? 'pulse-blue 2s infinite' : 'none'
-                                    }}
-                                    onClick={() => window.open(`/live-monitor/${childId}/${activeSessionUuid}`, '_blank')}
+                                    style={{ width: '100%' }}
+                                    onClick={() => activeSessionUuid && window.open(`/live-monitor/${childId}/${activeSessionUuid}`, '_blank')}
                                 >
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                                         <circle cx="12" cy="12" r="3" />
                                     </svg>
-                                    LIVE TRACKING
+                                    Live Monitor
                                 </button>
-                                
-                                <style>{`
-                                    @keyframes pulse-blue {
-                                        0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.6); }
-                                        70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
-                                        100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
-                                    }
-                                `}</style>
-                                
                                 {child.statusBadge && (
-                                    <div className="status-badge-doing-well">
-                                        <div className="status-dot"></div>
+                                    <div className="status-pill status-pill--mint">
+                                        <span className="status-dot"></span>
                                         {child.statusBadge}
                                     </div>
                                 )}
-                                {child.currentFocus && (
-                                    <div style={{ fontSize: 11, opacity: 0.7, textAlign: 'center' }}>
-                                        Focus: {child.currentFocus}
-                                    </div>
-                                )}
                             </div>
-                        </div>
+                        </section>
                     ) : null}
 
-                    {error && (
-                        <div className="error-message" style={{ marginBottom: 0 }}>{error}</div>
+                    {/* 3 · Progress & activity */}
+                    {session && (
+                        <section className="progress-band">
+                            <div>
+                                <div className="progress-band__head">
+                                    <span className="progress-band__label">Weekly Goal Progress</span>
+                                    <span className="progress-band__value">{session.weeklyGoalProgress || 0}%</span>
+                                </div>
+                                <div className="progress-band__bar">
+                                    <div
+                                        className="progress-band__fill"
+                                        style={{ width: `${session.weeklyGoalProgress || 0}%` }}
+                                    />
+                                </div>
+                            </div>
+                            <div className="progress-band__metrics">
+                                <div className="band-metric">
+                                    <div className="band-metric__value">{session.totalSessionsThisWeek || 0}</div>
+                                    <div className="band-metric__label">Sessions This Week</div>
+                                </div>
+                                <div className="band-metric band-metric--mint">
+                                    <div className="band-metric__value">{emotional?.overallMoodScore || '--'}</div>
+                                    <div className="band-metric__label">Mood Score</div>
+                                </div>
+                                <div className="band-metric band-metric--lavender">
+                                    <div className="band-metric__value">{engagement?.focusScore || '--'}</div>
+                                    <div className="band-metric__label">Focus Score</div>
+                                </div>
+                            </div>
+                        </section>
                     )}
-                </div>
 
-                <div className="dashboard-content">
+                    {/* 4 · Supporting detail */}
                     <div className="dashboard-grid">
                         <SessionSummaryCard data={session} />
                         <EmotionalCard data={emotional} />
                         <EngagementCard data={engagement} />
                     </div>
-                    
-                    <div style={{ marginTop: 24 }}>
-                        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: 16 }}>Learning Progress</div>
+
+                    <section className="section-block" style={{ marginTop: 32 }}>
+                        <div className="section-block__header">
+                            <div>
+                                <div className="section-block__kicker">Progress</div>
+                                <h2 className="section-block__title">Learning Progress</h2>
+                                <p className="section-block__subtitle">Topics {child ? child.name : ''} is exploring and mastering.</p>
+                            </div>
+                        </div>
                         <TopicMasteryCards childId={childId} isFamilyView={true} />
-                    </div>
+                    </section>
                 </div>
             </main>
         </div>

@@ -24,7 +24,7 @@ export default function Landing() {
         style={{
           position: 'absolute',
           inset: 0,
-          background: 'linear-gradient(160deg, #ffffff 0%, #f0f6ff 55%, #e8f2ff 100%)',
+          background: 'linear-gradient(160deg, #ffffff 0%, #faf7f1 55%, #f3f1f8 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -45,7 +45,7 @@ export default function Landing() {
           width: '55vw',
           height: '55vw',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(74,144,226,0.06) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(125,112,224,0.08) 0%, transparent 70%)',
           pointerEvents: 'none',
           zIndex: 2
         }} />
@@ -73,7 +73,7 @@ export default function Landing() {
               fontSize: 'clamp(3.2rem, 9vw, 7rem)',
               letterSpacing: '0.04em',
               margin: '0 0 12px 0',
-              background: 'linear-gradient(135deg, #0a0a0a 30%, #1a3a6b 100%)',
+              background: 'linear-gradient(135deg, #232b3a 30%, #2f6fe4 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
@@ -89,7 +89,7 @@ export default function Landing() {
               fontFamily: '"Inter", system-ui, sans-serif',
               fontWeight: 400,
               fontSize: 'clamp(0.95rem, 2.2vw, 1.15rem)',
-              color: '#6B7280',
+              color: 'var(--color-text-secondary)',
               maxWidth: '420px',
               lineHeight: 1.65,
               margin: '0 0 28px 0'
@@ -100,7 +100,7 @@ export default function Landing() {
 
           {/* CTA Button */}
           <motion.button
-            whileHover={{ scale: 1.05, boxShadow: '0 6px 30px rgba(0,0,0,0.18)' }}
+            whileHover={{ scale: 1.04, boxShadow: '0 8px 28px rgba(47,111,228,0.30)' }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 400, damping: 22 }}
             onClick={() => navigate('/login')}
@@ -110,12 +110,12 @@ export default function Landing() {
               fontSize: '0.98rem',
               letterSpacing: '0.04em',
               color: '#ffffff',
-              backgroundColor: '#0a0a0a',
+              backgroundColor: '#2f6fe4',
               border: 'none',
               borderRadius: '9999px',
               padding: '14px 44px',
               cursor: 'none',
-              boxShadow: '0 2px 12px rgba(0,0,0,0.12)',
+              boxShadow: '0 2px 12px rgba(47,111,228,0.25)',
               transition: 'background-color 0.2s ease'
             }}
           >
@@ -131,7 +131,7 @@ export default function Landing() {
               fontFamily: '"Inter", sans-serif',
               fontSize: '0.65rem',
               letterSpacing: '0.2em',
-              color: '#b0bec5',
+              color: 'var(--color-text-muted)',
               textTransform: 'uppercase',
               marginTop: '32px'
             }}

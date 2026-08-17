@@ -12,7 +12,7 @@ export default function SystemHealth() {
 
     return (
         <div className="card" style={{ padding: 0, overflow: 'hidden', marginBottom: 32 }}>
-            <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--color-border)', background: '#fafafa' }}>
+            <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--color-border)', background: 'var(--color-bg)' }}>
                 <h2 style={{ fontSize: 18, margin: 0, color: 'var(--color-text-primary)' }}>System Health</h2>
             </div>
             {health ? (
@@ -20,21 +20,21 @@ export default function SystemHealth() {
                     <div>
                         <div style={{ color: 'var(--color-text-muted)', fontSize: 13, fontWeight: 500, marginBottom: 4 }}>API Latency</div>
                         <div style={{ fontSize: 18, fontWeight: 600, color: 'var(--color-text-primary)' }}>{health.apiLatency} ms</div>
-                        <div style={{ fontSize: 12, color: health.apiLatency < 100 ? '#10b981' : '#f59e0b', marginTop: 4 }}>
+                        <div style={{ fontSize: 12, color: health.apiLatency < 100 ? 'var(--color-accent)' : 'var(--color-warning)', marginTop: 4 }}>
                             {health.apiLatency < 100 ? 'Optimal' : 'Acceptable'}
                         </div>
                     </div>
                     <div>
                         <div style={{ color: 'var(--color-text-muted)', fontSize: 13, fontWeight: 500, marginBottom: 4 }}>Database Status</div>
                         <div style={{ fontSize: 18, fontWeight: 600, color: 'var(--color-text-primary)' }}>{health.databaseStatus}</div>
-                        <div style={{ fontSize: 12, color: health.databaseStatus === 'Connected' ? '#10b981' : '#dc2626', marginTop: 4 }}>
+                        <div style={{ fontSize: 12, color: health.databaseStatus === 'Connected' ? 'var(--color-accent)' : 'var(--color-danger)', marginTop: 4 }}>
                             {health.databaseStatus === 'Connected' ? '99.9% Uptime' : 'Connection Error'}
                         </div>
                     </div>
                     <div>
                         <div style={{ color: 'var(--color-text-muted)', fontSize: 13, fontWeight: 500, marginBottom: 4 }}>Service Health</div>
                         <div style={{ fontSize: 18, fontWeight: 600, color: 'var(--color-text-primary)' }}>{health.serviceHealth}</div>
-                        <div style={{ fontSize: 12, color: '#10b981', marginTop: 4 }}>0 Issues Reported</div>
+                        <div style={{ fontSize: 12, color: 'var(--color-accent)', marginTop: 4 }}>0 Issues Reported</div>
                     </div>
                 </div>
             ) : (
