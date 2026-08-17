@@ -83,7 +83,7 @@ export default function ClinicianDashboard() {
 
                 {/* 2. Student Monitoring Table */}
                 <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-                    <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--color-border)', background: '#fafafa', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--color-border)', background: 'var(--color-bg)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <h2 style={{ fontSize: 18, margin: 0, color: 'var(--color-text-primary)' }}>Student Monitoring</h2>
                         <button
                             className="btn-primary"
@@ -110,12 +110,12 @@ export default function ClinicianDashboard() {
                                         key={student.id}
                                         style={{ borderBottom: '1px solid var(--color-border)', cursor: 'pointer', transition: 'background-color 0.2s' }}
                                         onClick={() => navigate(`/dashboard/clinical/student/${student.id}`)}
-                                        onMouseOver={e => e.currentTarget.style.backgroundColor = '#f8fafc'}
+                                        onMouseOver={e => e.currentTarget.style.backgroundColor = 'var(--color-bg)'}
                                         onMouseOut={e => e.currentTarget.style.backgroundColor = 'transparent'}
                                     >
                                         <td style={{ padding: '16px 24px', fontWeight: 500, color: 'var(--color-text-primary)' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                                                <div style={{ width: 32, height: 32, borderRadius: 16, background: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0369a1', fontWeight: 600, fontSize: 14 }}>
+                                                <div style={{ width: 32, height: 32, borderRadius: 16, background: 'linear-gradient(135deg, var(--color-primary-light) 0%, var(--blue-line) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary-dark)', fontWeight: 600, fontSize: 14 }}>
                                                     {student.name ? student.name.charAt(0) : '?'}
                                                 </div>
                                                 {student.name}

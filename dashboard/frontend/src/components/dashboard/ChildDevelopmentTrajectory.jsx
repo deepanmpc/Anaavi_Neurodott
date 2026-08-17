@@ -72,7 +72,7 @@ export default function ChildDevelopmentTrajectory({ childId }) {
                     <div style={{ width: '100%', height: '350px', marginTop: '20px' }}>
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={data} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--line)" />
                                 <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} dy={10} />
                                 <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} domain={[0, 100]} />
                                 <Tooltip 
@@ -101,9 +101,9 @@ export default function ChildDevelopmentTrajectory({ childId }) {
                                     name="Emotional Stability" 
                                     type="monotone" 
                                     dataKey="emotional_stability" 
-                                    stroke="#8b5cf6" 
+                                    stroke="#7d70e0" 
                                     strokeWidth={3} 
-                                    dot={{ r: 4, fill: '#8b5cf6' }}
+                                    dot={{ r: 4, fill: '#7d70e0' }}
                                     activeDot={{ r: 6 }} 
                                 />
                             </LineChart>

@@ -27,7 +27,7 @@ export default function TeachingProgressTable({ childId }) {
         <div className="session-table-container" style={{ overflowX: 'auto' }}>
             <table className="session-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
-                    <tr style={{ textAlign: 'left', borderBottom: '1px solid #e2e8f0', color: 'var(--color-text-muted)', fontSize: 12 }}>
+                    <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--color-border)', color: 'var(--color-text-muted)', fontSize: 12 }}>
                         <th style={{ padding: '12px 8px' }}>TOPIC</th>
                         <th style={{ padding: '12px 8px' }}>STATUS</th>
                         <th style={{ padding: '12px 8px' }}>MASTERY</th>
@@ -39,7 +39,7 @@ export default function TeachingProgressTable({ childId }) {
                 </thead>
                 <tbody>
                     {progress.map((p, idx) => (
-                        <tr key={idx} style={{ borderBottom: '1px solid #f1f5f9', fontSize: 13 }}>
+                        <tr key={idx} style={{ borderBottom: '1px solid var(--color-border-light)', fontSize: 13 }}>
                             <td style={{ padding: '12px 8px', fontWeight: 600 }}>{p.topicName}</td>
                             <td style={{ padding: '12px 8px' }}>
                                 <span className={`status-badge-pill status-badge--${(p.masteryStatus || 'not_started').toLowerCase()}`} style={{ fontSize: 11, padding: '4px 8px' }}>
@@ -49,8 +49,8 @@ export default function TeachingProgressTable({ childId }) {
                             <td style={{ padding: '12px 8px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                                     <span>{p.masteryPercentage}%</span>
-                                    <div className="progress-bar" style={{ width: 60, height: 6, background: '#e2e8f0', borderRadius: 3 }}>
-                                        <div className="progress-fill primary" style={{ width: `${p.masteryPercentage}%`, height: '100%', background: p.masteryPercentage > 80 ? '#10b981' : '#3b82f6', borderRadius: 3 }} />
+                                    <div className="progress-bar" style={{ width: 60, height: 6, background: 'var(--color-border)', borderRadius: 3 }}>
+                                        <div className="progress-fill primary" style={{ width: `${p.masteryPercentage}%`, height: '100%', background: p.masteryPercentage > 80 ? 'var(--color-accent)' : 'var(--color-primary)', borderRadius: 3 }} />
                                     </div>
                                 </div>
                             </td>

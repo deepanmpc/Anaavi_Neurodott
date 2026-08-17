@@ -23,14 +23,12 @@ const LaraAvatar = ({ state }) => {
 
     return (
         <div className="flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
-            <div className={`w-36 h-36 rounded-full bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center text-6xl shadow-xl transition-all duration-500 ${animationClass}`}>
-                <span className="drop-shadow-sm transition-transform duration-300">
-                    {state === 'listening' ? '🎧' : '🤖'}
-                </span>
+            <div className={`w-32 h-32 rounded-full bg-[#2f6fe4] flex items-center justify-center shadow-lg transition-all duration-500 ${animationClass}`}>
+                <span className="block w-5 h-5 rounded-full bg-white/90 drop-shadow-sm transition-transform duration-300" />
             </div>
             
             {/* Status Text (Subtle) */}
-            <div className="mt-6 text-sm font-medium text-slate-400 tracking-widest uppercase transition-opacity duration-500">
+            <div className="mt-4 text-xs font-medium text-slate-400 tracking-widest uppercase transition-opacity duration-500">
                 {state === 'idle' && 'Ready'}
                 {state === 'listening' && 'Listening...'}
                 {state === 'thinking' && 'Thinking...'}

@@ -15,7 +15,7 @@ import {
     Legend
 } from 'recharts';
 
-const COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'];
+const COLORS = ['var(--color-accent)', 'var(--color-primary)', 'var(--color-warning)', 'var(--color-danger)'];
 
 export default function AdminPopulationAnalytics() {
     const [analytics, setAnalytics] = useState(null);
@@ -55,11 +55,11 @@ export default function AdminPopulationAnalytics() {
                     <div style={{ width: '100%', height: '300px', marginTop: '24px' }}>
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={masteryData}>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-border)" />
                                 <XAxis dataKey="age" axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
                                 <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12 }} domain={[0, 100]} />
                                 <RechartsTooltip 
-                                    cursor={{ fill: '#f8fafc' }}
+                                    cursor={{ fill: 'var(--color-bg)' }}
                                     contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)' }}
                                 />
                                 <Bar dataKey="mastery" fill="var(--color-primary)" radius={[4, 4, 0, 0]} barSize={40} />
@@ -103,8 +103,8 @@ export default function AdminPopulationAnalytics() {
                                 <span style={{ fontWeight: 700 }}>{tool}</span>
                                 <span>{Math.round(rate * 100)}% Effectiveness</span>
                             </div>
-                            <div style={{ height: '8px', background: '#f1f5f9', borderRadius: '4px', overflow: 'hidden' }}>
-                                <div style={{ height: '100%', width: `${rate * 100}%`, background: rate > 0.7 ? '#10b981' : '#3b82f6', transition: 'width 1s ease' }}></div>
+                            <div style={{ height: '8px', background: 'var(--color-bg)', borderRadius: '4px', overflow: 'hidden' }}>
+                                <div style={{ height: '100%', width: `${rate * 100}%`, background: rate > 0.7 ? 'var(--color-accent)' : 'var(--color-primary)', transition: 'width 1s ease' }}></div>
                             </div>
                         </div>
                     ))}

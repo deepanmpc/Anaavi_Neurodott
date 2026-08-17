@@ -33,7 +33,7 @@ export default function TopicMasteryCards({ childId, isFamilyView = false }) {
 
     return (
         <div style={{ display: 'grid', gridTemplateColumns: isFamilyView ? '1fr' : '1fr 1fr', gap: 16 }}>
-            <div className="card" style={{ border: '1px solid #e2e8f0', boxShadow: 'none' }}>
+            <div className="card" style={{ border: '1px solid var(--color-border)', boxShadow: 'none' }}>
                 <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-text-muted)', marginBottom: 8, textTransform: 'uppercase' }}>
                     Currently Learning
                 </div>
@@ -44,8 +44,8 @@ export default function TopicMasteryCards({ childId, isFamilyView = false }) {
                             <span>Progress</span>
                             <span style={{ fontWeight: 600 }}>{activeProgress?.masteryPercentage || 0}%</span>
                         </div>
-                        <div className="progress-bar" style={{ height: 8, background: '#f1f5f9', borderRadius: 4, overflow: 'hidden' }}>
-                            <div className="progress-fill green" style={{ width: `${activeProgress?.masteryPercentage || 0}%`, height: '100%', background: '#10b981' }} />
+                        <div className="progress-bar" style={{ height: 8, background: 'var(--color-bg)', borderRadius: 4, overflow: 'hidden' }}>
+                            <div className="progress-fill green" style={{ width: `${activeProgress?.masteryPercentage || 0}%`, height: '100%', background: 'var(--color-accent)' }} />
                         </div>
                         {isFamilyView && activeProgress && (
                             <div style={{ marginTop: 12, fontSize: 13, color: 'var(--color-text-muted)' }}>
@@ -58,7 +58,7 @@ export default function TopicMasteryCards({ childId, isFamilyView = false }) {
                 )}
             </div>
 
-            <div className="card" style={{ border: '1px solid #e2e8f0', boxShadow: 'none' }}>
+            <div className="card" style={{ border: '1px solid var(--color-border)', boxShadow: 'none' }}>
                 <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-text-muted)', marginBottom: 8, textTransform: 'uppercase' }}>
                     Up Next
                 </div>

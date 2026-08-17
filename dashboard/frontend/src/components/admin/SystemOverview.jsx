@@ -4,9 +4,9 @@ export default function SystemOverview({ metrics }) {
     if (!metrics) return null;
 
     const cards = [
-        { label: 'Total Users', value: metrics.totalUsers, icon: '👥', color: '#0ea5e9' },
-        { label: 'Total Children', value: metrics.totalChildren, icon: '👶', color: '#10b981' },
-        { label: 'Active Sessions', value: metrics.activeSessions, icon: '⚡', color: '#f59e0b' },
+        { label: 'Total Users', value: metrics.totalUsers, icon: '👥', color: 'var(--color-primary)' },
+        { label: 'Total Children', value: metrics.totalChildren, icon: '👶', color: 'var(--color-accent)' },
+        { label: 'Active Sessions', value: metrics.activeSessions, icon: '⚡', color: 'var(--color-warning)' },
     ];
 
     return (
@@ -23,7 +23,7 @@ export default function SystemOverview({ metrics }) {
                 </div>
             ))}
             <div className="card" style={{ padding: 24, display: 'flex', alignItems: 'center', gap: 16 }}>
-                <div style={{ background: '#ecfdf5', color: '#10b981', width: 48, height: 48, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ background: 'var(--color-accent-light)', color: 'var(--color-accent)', width: 48, height: 48, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
                         <polyline points="22 4 12 14.01 9 11.01" />
@@ -31,7 +31,7 @@ export default function SystemOverview({ metrics }) {
                 </div>
                 <div>
                     <div style={{ color: 'var(--color-text-muted)', fontSize: 13, fontWeight: 500, marginBottom: 4 }}>System Health</div>
-                    <div style={{ fontSize: 18, fontWeight: 600, color: '#10b981' }}>{metrics.systemHealth}</div>
+                    <div style={{ fontSize: 18, fontWeight: 600, color: 'var(--color-accent)' }}>{metrics.systemHealth}</div>
                 </div>
             </div>
         </div>

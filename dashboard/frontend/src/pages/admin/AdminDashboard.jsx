@@ -16,7 +16,7 @@ function StatTile({ icon, label, value, trend, tone = 'blue' }) {
         <div className={`clinical-metric-tile clinical-metric-tile--${tone}`} style={{ height: 'auto', padding: '20px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <span className="clinical-metric-tile__icon" style={{ color: `var(--color-${tone})` }}>{icon}</span>
-                {trend && <span style={{ fontSize: '11px', fontWeight: 700, color: trend.startsWith('+') ? '#10b981' : '#ef4444' }}>{trend}</span>}
+                {trend && <span style={{ fontSize: '11px', fontWeight: 700, color: trend.startsWith('+') ? 'var(--color-accent)' : 'var(--color-danger)' }}>{trend}</span>}
             </div>
             <div style={{ marginTop: '12px' }}>
                 <div style={{ fontSize: '24px', fontWeight: 800, color: 'var(--color-text-primary)' }}>{value}</div>
@@ -93,15 +93,15 @@ export default function AdminDashboard() {
                         </button>
                     </div>
                     <div style={{ marginTop: '16px' }}>
-                        <div style={{ padding: '12px 0', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between' }}>
+                        <div style={{ padding: '12px 0', borderBottom: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between' }}>
                             <span style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>LLM Inference</span>
                             <span style={{ fontSize: '13px', fontWeight: 700 }}>{metrics?.llm_inference_time_ms?.toFixed(0)}ms</span>
                         </div>
-                        <div style={{ padding: '12px 0', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between' }}>
+                        <div style={{ padding: '12px 0', borderBottom: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between' }}>
                             <span style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>TTS Latency</span>
                             <span style={{ fontSize: '13px', fontWeight: 700 }}>{metrics?.tts_latency_ms?.toFixed(0)}ms</span>
                         </div>
-                        <div style={{ padding: '12px 0', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between' }}>
+                        <div style={{ padding: '12px 0', borderBottom: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between' }}>
                             <span style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>DB Write Speed</span>
                             <span style={{ fontSize: '13px', fontWeight: 700 }}>{metrics?.db_write_latency_ms}ms</span>
                         </div>
@@ -113,11 +113,11 @@ export default function AdminDashboard() {
                         <h3 className="clinical-panel__title">Optimization Status</h3>
                     </div>
                     <div style={{ marginTop: '16px', display: 'flex', gap: '20px' }}>
-                        <div style={{ flex: 1, background: '#f8fafc', padding: '16px', borderRadius: '12px' }}>
+                        <div style={{ flex: 1, background: 'var(--color-bg)', padding: '16px', borderRadius: '12px' }}>
                             <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-text-muted)' }}>STORAGE SAVED</div>
                             <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px' }}>{compaction?.storage_saved_mb?.toFixed(1)}MB</div>
                         </div>
-                        <div style={{ flex: 1, background: '#f8fafc', padding: '16px', borderRadius: '12px' }}>
+                        <div style={{ flex: 1, background: 'var(--color-bg)', padding: '16px', borderRadius: '12px' }}>
                             <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-text-muted)' }}>RECORDS COMPACTED</div>
                             <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px' }}>{compaction?.records_compacted}</div>
                         </div>

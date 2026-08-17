@@ -130,13 +130,13 @@ export default function Signup() {
                     {isClinicianRole && (
                         <>
                             <div style={{
-                                background: '#f0f9ff',
-                                border: '1px solid #bae6fd',
+                                background: 'var(--color-primary-light)',
+                                border: '1px solid var(--blue-line)',
                                 borderRadius: 12,
                                 padding: '14px 16px',
                                 marginBottom: 20,
                                 fontSize: 13,
-                                color: '#0369a1'
+                                color: 'var(--color-primary-dark)'
                             }}>
                                 ℹ️ Clinician accounts require admin approval before activation.
                             </div>
@@ -231,7 +231,7 @@ export default function Signup() {
                                     background: 'none',
                                     border: 'none',
                                     cursor: 'pointer',
-                                    color: '#6b7280',
+                                    color: 'var(--color-text-muted)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -269,7 +269,7 @@ export default function Signup() {
                                     background: 'none',
                                     border: 'none',
                                     cursor: 'pointer',
-                                    color: '#6b7280',
+                                    color: 'var(--color-text-muted)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',

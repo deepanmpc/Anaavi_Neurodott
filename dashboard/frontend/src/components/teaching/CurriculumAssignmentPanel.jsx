@@ -25,9 +25,9 @@ export default function CurriculumAssignmentPanel({ childId }) {
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <div style={{ padding: '12px', background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: 8 }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: '#0369a1', marginBottom: 4 }}>CURRENT ACTIVE TOPIC</div>
-                <div style={{ fontSize: 14, fontWeight: 600, color: '#0c4a6e' }}>
+            <div style={{ padding: '12px', background: 'var(--color-primary-light)', border: '1px solid var(--blue-line)', borderRadius: 8 }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-primary-dark)', marginBottom: 4 }}>CURRENT ACTIVE TOPIC</div>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--color-text-primary)' }}>
                     {queue.activeTopic ? queue.activeTopic.name : 'None'}
                 </div>
             </div>
@@ -37,7 +37,7 @@ export default function CurriculumAssignmentPanel({ childId }) {
                 {queue.upNext && queue.upNext.length > 0 ? (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                         {queue.upNext.map(topic => (
-                            <div key={topic.assignmentId} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 12px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 6, fontSize: 13 }}>
+                            <div key={topic.assignmentId} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 12px', background: 'var(--color-bg)', border: '1px solid var(--color-border)', borderRadius: 6, fontSize: 13 }}>
                                 <span style={{ fontWeight: 500 }}>{topic.name}</span>
                                 <span style={{ color: 'var(--color-text-muted)' }}>{topic.area}</span>
                             </div>

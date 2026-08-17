@@ -88,7 +88,7 @@ export default function Login() {
                                     background: 'none',
                                     border: 'none',
                                     cursor: 'pointer',
-                                    color: '#6b7280',
+                                    color: 'var(--color-text-muted)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',

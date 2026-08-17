@@ -7,7 +7,7 @@ export default function UserTable({ users, loading }) {
 
     return (
         <div className="card" style={{ padding: 0, overflow: 'hidden', marginBottom: 32 }}>
-            <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--color-border)', background: '#fafafa' }}>
+            <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--color-border)', background: 'var(--color-bg)' }}>
                 <h2 style={{ fontSize: 18, margin: 0, color: 'var(--color-text-primary)' }}>Mange Users</h2>
             </div>
             <div style={{ overflowX: 'auto' }}>
@@ -28,8 +28,8 @@ export default function UserTable({ users, loading }) {
                                 <td style={{ padding: '16px 24px', color: 'var(--color-text-muted)', fontSize: 14 }}>{u.email}</td>
                                 <td style={{ padding: '16px 24px', color: 'var(--color-text-primary)', fontSize: 14 }}>
                                     <span style={{
-                                        background: u.role === 'ROLE_ADMIN' ? '#fef08a' : (u.role === 'ROLE_CLINICIAN' ? '#e0e7ff' : '#f1f5f9'),
-                                        color: u.role === 'ROLE_ADMIN' ? '#854d0e' : (u.role === 'ROLE_CLINICIAN' ? '#3730a3' : '#475569'),
+                                        background: u.role === 'ROLE_ADMIN' ? 'var(--color-warning-light)' : (u.role === 'ROLE_CLINICIAN' ? 'var(--color-secondary-light)' : 'var(--color-primary-light)'),
+                                        color: u.role === 'ROLE_ADMIN' ? '#92400e' : (u.role === 'ROLE_CLINICIAN' ? 'var(--lavender-deep)' : 'var(--color-primary-dark)'),
                                         padding: '4px 10px', borderRadius: 12, fontSize: 11, fontWeight: 600
                                     }}>
                                         {u.role.replace('ROLE_', '')}
@@ -37,7 +37,7 @@ export default function UserTable({ users, loading }) {
                                 </td>
                                 <td style={{ padding: '16px 24px', fontSize: 14 }}>
                                     <span style={{
-                                        color: u.status === 'APPROVED' ? '#059669' : (u.status === 'PENDING' ? '#d97706' : '#dc2626'),
+                                        color: u.status === 'APPROVED' ? 'var(--color-accent)' : (u.status === 'PENDING' ? 'var(--color-warning)' : 'var(--color-danger)'),
                                         fontWeight: 500
                                     }}>{u.status}</span>
                                 </td>

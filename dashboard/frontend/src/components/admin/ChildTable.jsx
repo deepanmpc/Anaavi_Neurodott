@@ -7,7 +7,7 @@ export default function ChildTable({ children, loading }) {
 
     return (
         <div className="card" style={{ padding: 0, overflow: 'hidden', marginBottom: 32 }}>
-            <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--color-border)', background: '#fafafa' }}>
+            <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--color-border)', background: 'var(--color-bg)' }}>
                 <h2 style={{ fontSize: 18, margin: 0, color: 'var(--color-text-primary)' }}>Manage Children</h2>
             </div>
             <div style={{ overflowX: 'auto' }}>

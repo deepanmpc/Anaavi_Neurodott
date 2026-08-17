@@ -74,7 +74,7 @@ export default function ClinicianSidebar() {
                 <div className="sidebar-logo-icon">L</div>
                 <div className="sidebar-logo-text">La<span>Ra</span> Care</div>
             </div>
-            <div className="sidebar-role-badge" style={{ background: '#e0f2fe', color: '#0369a1' }}>Clinician View</div>
+            <div className="sidebar-role-badge" style={{ background: 'var(--color-primary-light)', color: 'var(--color-primary-dark)' }}>Clinician View</div>
 
             <nav className="sidebar-nav">
                 <div className="sidebar-nav-label">Navigation</div>

@@ -15,6 +15,7 @@ import ThinkingIndicator from '../../components/voice/ThinkingIndicator';
 import api from '../../services/api';
 import TeachingPanel from '../../components/teaching/TeachingPanel';
 import TopicProgressStrip from '../../components/teaching/TopicProgressStrip';
+import micImage from '../../utils/mic.png';
 
 const WS_URL = 'ws://localhost:8765';
 const RECONNECT_DELAY_MS = 2000;
@@ -501,346 +502,445 @@ const VoiceSessionPage = () => {
     const alertColors = visionAlert ? visionAlertColor(visionAlert.type) : null;
     const gestureLabel = lastGesture?.gesture ? lastGesture.gesture.replace(/_/g, ' ') : '';
 
+    const icoClock = (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>);
+    const icoChat = (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>);
+    const icoChart = (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18"/><path d="M7 21v-6"/><path d="M12 21V9"/><path d="M17 21V3"/></svg>);
+    const icoSpark = (<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 5.4L20 10l-5.4 2.6L12 18l-2.6-5.4L4 10l5.4-2.6z"/></svg>);
+    const icoChild = (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>);
+    const icoTarget = (<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>);
+
     return (
-        <div style={{
-            position: 'fixed', inset: 0, display: 'flex',
-            background: '#eef4ff', fontFamily: "'Inter', Arial, sans-serif",
-            overflow: 'hidden',
+        <div className="vs-root" style={{
+            position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column',
+            background: 'var(--vs-canvas)', fontFamily: "'Inter', Arial, sans-serif",
+            color: 'var(--vs-ink)', overflow: 'hidden',
         }}>
 
-            {/* ══ LEFT PANEL ══ */}
-            <div style={{
-                flex: 1, display: 'flex', flexDirection: 'column',
-                alignItems: 'center', justifyContent: 'space-between',
-                padding: '20px 28px 24px', minWidth: 0, gap: 8,
+            {/* ══ TOP HEADER ══ */}
+            <header style={{
+                height: 56, flexShrink: 0,
+                display: 'flex', alignItems: 'center', gap: 14,
+                padding: '0 20px',
+                background: 'var(--vs-surface)',
+                borderBottom: '1px solid var(--vs-line)',
             }}>
+                <button
+                    onClick={() => navigate(`/dashboard/family/${childId}`)}
+                    aria-label="Back"
+                    style={{
+                        display: 'inline-flex', alignItems: 'center', gap: 6,
+                        background: 'transparent', border: '1px solid var(--vs-line-strong)',
+                        borderRadius: 8, padding: '7px 12px',
+                        fontSize: 13, fontWeight: 600, color: 'var(--vs-soft)',
+                        cursor: 'pointer', transition: 'background 0.15s ease, color 0.15s ease',
+                    }}
+                >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+                    Back
+                </button>
 
-                {/* Top bar */}
-                <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
-                    <div style={{
-                        display: 'flex', alignItems: 'center', gap: 6,
-                        background: 'white', borderRadius: 20, padding: '5px 13px',
-                        boxShadow: '0 1px 5px rgba(0,0,0,0.07)', fontSize: 12,
-                        color: statusColors[wsStatus], fontWeight: 600,
+                <h1 style={{
+                    margin: 0, fontSize: 15, fontWeight: 700, color: 'var(--vs-ink)',
+                    fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", letterSpacing: '-0.01em',
+                }}>Session</h1>
+
+                <div style={{ flex: 1 }} />
+                {/* Remaining header space reserved for future session information */}
+            </header>
+
+            {/* ══ THREE-SECTION WORKSPACE ══ */}
+            <main className="vs-main" style={{
+                flex: 1, minHeight: 0,
+                display: 'flex', padding: 18, gap: 18,
+            }}>
+                <div className="vs-workspace" style={{
+                    flex: 1, minWidth: 0, display: 'flex', overflow: 'hidden',
+                    background: 'var(--vs-surface)',
+                    border: '1px solid var(--vs-line)',
+                    borderRadius: 14,
+                }}>
+
+                    {/* ── LEFT · LESSON ── */}
+                    <section className="vs-pane vs-lesson" style={{
+                        width: 252, flexShrink: 0, display: 'flex', flexDirection: 'column',
+                        borderRight: '1px solid var(--vs-line)',
                     }}>
-                        <div style={{ width: 6, height: 6, borderRadius: '50%', background: statusColors[wsStatus], animation: wsStatus === 'connected' ? 'pulse 2s infinite' : 'none' }} />
-                        {statusLabels[wsStatus]}
-                    </div>
-
-                    <div style={{ display: 'flex', gap: 8 }}>
-                        {sessionState === 'active' && (
-                            <>
-                                <div style={{
-                                    display: 'flex', alignItems: 'center', gap: 5,
-                                    background: mc.bg, border: `1px solid ${mc.dot}44`,
-                                    borderRadius: 20, padding: '5px 11px', fontSize: 11, fontWeight: 600, color: mc.text, textTransform: 'capitalize',
-                                }}>
-                                    <div style={{ width: 5, height: 5, borderRadius: '50%', background: mc.dot }} />
-                                    {mood} {Math.round(moodConf * 100)}%
-                                </div>
-                                <div style={{
-                                    display: 'flex', alignItems: 'center', gap: 5,
-                                    background: '#f0fdf4', border: '1px solid #bbf7d0',
-                                    borderRadius: 20, padding: '5px 12px', fontSize: 11, fontWeight: 700, color: '#16a34a',
-                                }}>
-                                    <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#22c55e', animation: 'pulse 1.5s infinite' }} />
-                                    LIVE · {formatDuration(sessionDuration)}
-                                </div>
-                            </>
-                        )}
-                    </div>
-                </div>
-
-                {/* Speech text */}
-                <div style={{ textAlign: 'center', maxWidth: 500, padding: '4px 16px', flexShrink: 0 }}>
-                    <p style={{
-                        fontSize: 22, fontWeight: 500, color: '#1e293b',
-                        lineHeight: 1.5, margin: 0,
-                    }}>
-                        {sessionState === 'waiting'  ? "Ready when you are! Press 'Start Session' to begin. 🌟"
-                       : sessionState === 'starting' ? "Starting up… please wait a moment. ⏳"
-                       : sessionState === 'ended'    ? (speechText || "Great work today! See you next time. 👋")
-                       : (speechText || (voiceState === 'idle' ? "I'm listening… 👂" : ''))}
-                    </p>
-                </div>
-
-                {/* Avatar */}
-                <div style={{ flexShrink: 0 }}>
-                    <LaraAvatar state={sessionState === 'waiting' ? 'idle' : voiceState} />
-                </div>
-
-                {/* Listening / Thinking — fixed height */}
-                <div style={{ height: 72, position: 'relative', width: 180, flexShrink: 0 }}>
-                    <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: voiceState === 'listening' && sessionState === 'active' ? 1 : 0, transition: 'opacity 0.4s' }}>
-                        <ListeningIndicator isVisible={voiceState === 'listening'} />
-                    </div>
-                    <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: voiceState === 'thinking' && sessionState === 'active' ? 1 : 0, transition: 'opacity 0.4s' }}>
-                        <ThinkingIndicator isVisible={voiceState === 'thinking'} />
-                    </div>
-                </div>
-
-                {/* Stats strip */}
-                {sessionState === 'active' && (
-                    <div style={{
-                        display: 'flex', background: 'white', borderRadius: 10, overflow: 'hidden',
-                        boxShadow: '0 1px 5px rgba(0,0,0,0.05)', flexShrink: 0,
-                    }}>
-                        {[
-                            { label: 'Turn', value: turnCount },
-                            { label: 'Level', value: `${difficulty}/5` },
-                            { label: 'Mood', value: mood, cap: true },
-                            ...(strategy !== 'neutral' ? [{ label: 'Strategy', value: strategy, blue: true }] : []),
-                        ].map((item, i, arr) => (
-                            <div key={item.label} style={{
-                                padding: '8px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2,
-                                borderRight: i < arr.length - 1 ? '1px solid #f1f5f9' : 'none',
-                            }}>
-                                <span style={{ fontSize: 9, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 700 }}>{item.label}</span>
-                                <span style={{ fontSize: 13, fontWeight: 700, color: item.blue ? '#2563eb' : '#1e293b', textTransform: item.cap ? 'capitalize' : 'none' }}>{item.value}</span>
-                            </div>
-                        ))}
-                    </div>
-                )}
-
-                {sessionState === 'active' && (
-                    <div style={{ width: '100%', maxWidth: 560, display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0 }}>
-                        {visionAlert && (
-                            <div style={{
-                                display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-                                background: alertColors.bg, border: `1px solid ${alertColors.border}`,
-                                borderRadius: 12, padding: '10px 12px', color: alertColors.text,
-                                boxShadow: '0 4px 18px rgba(15,23,42,0.06)',
-                            }}>
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-                                    <span style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                                        {visionAlert.type === 'absence' ? 'Vision Alert' : 'Attention Alert'}
-                                    </span>
-                                    <span style={{ fontSize: 12, fontWeight: 600 }}>{visionAlert.message}</span>
-                                </div>
-                                <button
-                                    onClick={() => setVisionAlert(null)}
-                                    style={{
-                                        border: 'none', background: 'transparent', color: alertColors.text,
-                                        cursor: 'pointer', fontSize: 18, lineHeight: 1, padding: 0,
-                                    }}
-                                    aria-label="Dismiss vision alert"
-                                >
-                                    ×
-                                </button>
-                            </div>
-                        )}
-
                         <div style={{
-                            display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap',
-                            background: 'rgba(255,255,255,0.92)', border: '1px solid #dbeafe',
-                            borderRadius: 14, padding: '10px 12px',
-                            boxShadow: '0 8px 28px rgba(148,163,184,0.14)',
+                            padding: '14px 18px', borderBottom: '1px solid var(--vs-line)', flexShrink: 0,
                         }}>
-                            <div style={{
-                                display: 'flex', alignItems: 'center', gap: 8,
-                                background: attentionColors.bg, borderRadius: 999, padding: '6px 10px',
-                            }}>
-                                <div style={{ width: 8, height: 8, borderRadius: '50%', background: attentionColors.dot }} />
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                                    <span style={{ fontSize: 9, color: '#94a3b8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Attention</span>
-                                    <span style={{ fontSize: 12, color: attentionColors.text, fontWeight: 700 }}>
-                                        {liveVision.attention}
-                                    </span>
-                                </div>
-                            </div>
+                            <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--vs-muted)' }}>Lesson</span>
+                        </div>
 
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 140, flex: 1 }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                    <span style={{ fontSize: 9, color: '#94a3b8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                                        Engagement
-                                    </span>
-                                    <span style={{ fontSize: 11, color: '#334155', fontWeight: 700 }}>
-                                        {Math.round((liveVision.engagement ?? 0) * 100)}%
-                                    </span>
+                        <div style={{ flex: 1, overflowY: 'auto', padding: '16px 18px' }}>
+                            {sessionState === 'active' && teachingTopic ? (
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                                    <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--vs-ink)' }}>
+                                        {teachingTopic}
+                                    </div>
+                                    <TopicProgressStrip
+                                        topic={teachingTopic}
+                                        difficulty={teachingDifficulty}
+                                        masteryPercentage={teachingMastery}
+                                        syncPending={syncPending}
+                                    />
                                 </div>
-                                <div style={{ height: 7, background: '#e2e8f0', borderRadius: 999, overflow: 'hidden' }}>
-                                    <div style={{
-                                        width: `${Math.max(0, Math.min(100, (liveVision.engagement ?? 0) * 100))}%`,
-                                        height: '100%',
-                                        background: 'linear-gradient(90deg, #f59e0b 0%, #22c55e 100%)',
-                                        borderRadius: 999,
-                                        transition: 'width 0.4s ease',
-                                    }} />
-                                </div>
-                            </div>
-
-                            <div style={{
-                                display: 'flex', flexDirection: 'column', gap: 1,
-                                minWidth: 78,
-                            }}>
-                                <span style={{ fontSize: 9, color: '#94a3b8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                                    Presence
-                                </span>
-                                <span style={{ fontSize: 12, fontWeight: 700, color: liveVision.presence ? '#166534' : '#64748b' }}>
-                                    {liveVision.presence ? 'In frame' : 'No face'}
-                                </span>
-                            </div>
-
-                            {lastGesture && (
-                                <div style={{
-                                    background: '#dbeafe', color: '#1d4ed8', border: '1px solid #93c5fd',
-                                    borderRadius: 999, padding: '7px 12px',
-                                    fontSize: 11, fontWeight: 800, letterSpacing: '0.04em',
-                                    textTransform: 'uppercase', animation: 'fadeGesture 2s linear forwards',
-                                }}>
-                                    {gestureLabel}
+                            ) : (
+                                <div style={{ fontSize: 12, color: 'var(--vs-muted)', lineHeight: 1.7 }}>
+                                    Lesson content will appear here once the session begins.
                                 </div>
                             )}
                         </div>
-                    </div>
-                )}
+                    </section>
 
-                {/* Teaching Panel */}
-                {sessionState === 'active' && (
-                    <div style={{ width: '100%', maxWidth: 800, marginTop: 16 }}>
-                        {teachingTopic || currentActivity ? (
-                            <TeachingPanel 
-                                activity={currentActivity}
-                                feedback={teachingFeedback}
-                                onAnswer={handleTeachingAnswer}
-                                onHint={handleTeachingHint}
-                                onRepeat={handleTeachingRepeat}
-                                disabled={sessionState !== 'active'}
-                            />
-                        ) : null}
-                    </div>
-                )}
-
-                {/* Control buttons */}
-                <div style={{ flexShrink: 0 }}>
-                    {(sessionState === 'waiting' || sessionState === 'ended') && (
-                        <button onClick={handleStartSession} disabled={wsStatus !== 'connected'} style={{
-                            background: wsStatus === 'connected' ? '#2563eb' : '#cbd5e1',
-                            color: 'white', border: 'none', borderRadius: 14,
-                            padding: '13px 40px', fontSize: 15, fontWeight: 700,
-                            cursor: wsStatus === 'connected' ? 'pointer' : 'not-allowed',
-                            boxShadow: wsStatus === 'connected' ? '0 4px 18px rgba(37,99,235,0.3)' : 'none',
-                            display: 'flex', alignItems: 'center', gap: 9,
-                        }}>
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21" /></svg>
-                            {sessionState === 'ended' ? 'Start New Session' : 'Start Session'}
-                        </button>
-                    )}
-                    {sessionState === 'starting' && (
-                        <div style={{
-                            background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 14,
-                            padding: '13px 40px', fontSize: 14, fontWeight: 600, color: '#16a34a',
-                            display: 'flex', alignItems: 'center', gap: 9,
-                        }}>
-                            <div style={{ width: 15, height: 15, borderRadius: '50%', border: '2px solid #16a34a', borderTopColor: 'transparent', animation: 'spin 0.8s linear infinite' }} />
-                            Starting LaRa…
-                        </div>
-                    )}
-                    {sessionState === 'active' && (
-                        <button onClick={handleStopSession} style={{
-                            background: '#fee2e2', color: '#dc2626',
-                            border: '1px solid #fca5a5', borderRadius: 14,
-                            padding: '11px 28px', fontSize: 14, fontWeight: 700,
-                            cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8,
-                        }}>
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="#dc2626"><rect x="4" y="4" width="16" height="16" rx="2" /></svg>
-                            End Session
-                        </button>
-                    )}
-                </div>
-            </div>
-
-            {/* ══ RIGHT PANEL ══ */}
-            <div style={{
-                width: 320, background: 'white', borderLeft: '1px solid #e2e8f0',
-                display: 'flex', flexDirection: 'column', flexShrink: 0,
-            }}>
-                {/* Header */}
-                <div style={{ padding: '18px 18px 12px', borderBottom: '1px solid #f1f5f9', flexShrink: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: 13, color: '#1e293b' }}>Live Transcript</div>
-                    <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 1 }}>Session: {sessionUuid?.slice(0, 8) ?? '—'}</div>
-                    <div style={{
-                        marginTop: 8, display: 'inline-flex', alignItems: 'center', gap: 4,
-                        background: sessionState === 'active' ? '#f0fdf4' : '#f8fafc',
-                        border: `1px solid ${sessionState === 'active' ? '#bbf7d0' : '#e2e8f0'}`,
-                        borderRadius: 5, padding: '2px 8px', fontSize: 9, fontWeight: 700,
-                        color: sessionState === 'active' ? '#16a34a' : '#94a3b8',
-                        textTransform: 'uppercase', letterSpacing: '0.07em',
+                    {/* ── CENTER · AI TUTOR ── */}
+                    <section className="vs-pane vs-tutor" style={{
+                        flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column',
                     }}>
-                        <div style={{ width: 5, height: 5, borderRadius: '50%', background: sessionState === 'active' ? '#22c55e' : '#cbd5e1', animation: sessionState === 'active' ? 'pulse 1.5s infinite' : 'none' }} />
-                        {sessionState === 'active' ? 'Live' : sessionState === 'starting' ? 'Starting…' : sessionState === 'ended' ? 'Ended' : 'Waiting'}
-                    </div>
-                </div>
+                        <div style={{
+                            padding: '14px 18px', borderBottom: '1px solid var(--vs-line)', flexShrink: 0,
+                            display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
+                        }}>
+                            <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--vs-muted)' }}>AI Tutor</span>
 
-                {/* Topic Progress Strip */}
-                {sessionState === 'active' && teachingTopic && (
-                    <div style={{ padding: '12px 14px', borderBottom: '1px solid #f1f5f9' }}>
-                        <TopicProgressStrip 
-                            topic={teachingTopic} 
-                            difficulty={teachingDifficulty} 
-                            masteryPercentage={teachingMastery} 
-                            syncPending={syncPending}
-                        />
-                    </div>
-                )}
-
-                {/* Transcript scroll */}
-                <div style={{ flex: 1, overflowY: 'auto', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 9 }}>
-                    {transcript.length === 0 ? (
-                        <div style={{ color: '#cbd5e1', fontSize: 12, textAlign: 'center', marginTop: 40 }}>
-                            {sessionState === 'waiting' ? 'Press "Start Session" to begin.' : 'Waiting for first turn…'}
+                            {sessionState === 'active' && (
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                                    <div style={{
+                                        display: 'flex', alignItems: 'center', gap: 5,
+                                        background: mc.bg, border: `1px solid ${mc.dot}44`,
+                                        borderRadius: 999, padding: '3px 9px', fontSize: 10, fontWeight: 600,
+                                        color: mc.text, textTransform: 'capitalize',
+                                    }}>
+                                        <div style={{ width: 5, height: 5, borderRadius: '50%', background: mc.dot }} />
+                                        {mood} {Math.round(moodConf * 100)}%
+                                    </div>
+                                    <div style={{
+                                        display: 'flex', alignItems: 'center', gap: 5,
+                                        background: 'var(--vs-mint-soft)', border: '1px solid #cfe5da',
+                                        borderRadius: 999, padding: '3px 9px', fontSize: 10, fontWeight: 700, color: 'var(--vs-mint)',
+                                    }}>
+                                        <div style={{ width: 5, height: 5, borderRadius: '50%', background: '#3a9d7a', animation: 'pulse 1.5s infinite' }} />
+                                        LIVE · {formatDuration(sessionDuration)}
+                                    </div>
+                                </div>
+                            )}
                         </div>
-                    ) : transcript.map((entry, i) => (
-                        <div key={i} style={{ alignSelf: entry.speaker === 'lara' ? 'flex-start' : 'flex-end', maxWidth: '88%' }}>
-                            <div style={{ fontSize: 9, fontWeight: 700, marginBottom: 2, color: entry.speaker === 'lara' ? '#2563eb' : '#10b981', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
-                                {entry.speaker === 'lara' ? 'LaRa' : 'Child'}
+
+                        <div style={{
+                            flex: 1, minHeight: 0, overflowY: 'auto',
+                            display: 'flex', flexDirection: 'column', alignItems: 'center',
+                            justifyContent: 'center', gap: 14, padding: '22px 26px',
+                        }}>
+
+                            {/* Microphone centerpiece */}
+                            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+                                <div style={{
+                                    position: 'relative', width: 118, height: 118,
+                                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                    borderRadius: '50%',
+                                    background: sessionState === 'active' ? 'var(--vs-blue-soft)' : 'var(--vs-surface)',
+                                    border: '1px solid var(--vs-line)',
+                                    boxShadow: '0 2px 12px rgba(35,43,58,0.06)',
+                                }}>
+                                    {sessionState === 'active' && (
+                                        <div style={{
+                                            position: 'absolute', inset: -6, borderRadius: '50%',
+                                            border: '2px solid var(--vs-blue)',
+                                            opacity: voiceState === 'listening' ? 0.45 : 0,
+                                            animation: voiceState === 'listening' ? 'pulse 1.4s infinite' : 'none',
+                                        }} />
+                                    )}
+                                    <img
+                                        src={micImage}
+                                        alt="Microphone"
+                                        width={62}
+                                        height={62}
+                                        style={{ objectFit: 'contain' }}
+                                    />
+                                </div>
+
+                                <div style={{
+                                    fontSize: 11, fontWeight: 600, color: 'var(--vs-muted)', letterSpacing: '0.04em',
+                                }}>
+                                    {sessionState === 'waiting' && 'Ready when you are'}
+                                    {sessionState === 'starting' && 'Starting LaRa…'}
+                                    {sessionState === 'active' && (voiceState === 'idle' ? 'LaRa is ready' : voiceState === 'listening' ? 'Listening…' : voiceState === 'thinking' ? 'Thinking…' : 'Speaking')}
+                                    {sessionState === 'ended' && 'Session ended'}
+                                </div>
+
+                                {wsStatus !== 'connected' && sessionState !== 'active' && (
+                                    <div style={{
+                                        fontSize: 11, fontWeight: 600, color: statusColors[wsStatus],
+                                        display: 'flex', alignItems: 'center', gap: 5,
+                                    }}>
+                                        <div style={{
+                                            width: 6, height: 6, borderRadius: '50%', background: statusColors[wsStatus],
+                                            animation: wsStatus === 'connecting' ? 'pulse 1.6s infinite' : 'none',
+                                        }} />
+                                        {statusLabels[wsStatus]}
+                                    </div>
+                                )}
                             </div>
-                            <div style={{
-                                background: entry.speaker === 'lara' ? '#eff6ff' : '#f0fdf4',
-                                border: `1px solid ${entry.speaker === 'lara' ? '#bfdbfe' : '#bbf7d0'}`,
-                                borderRadius: entry.speaker === 'lara' ? '3px 12px 12px 12px' : '12px 3px 12px 12px',
-                                padding: '7px 11px', fontSize: 12, color: '#1e293b', lineHeight: 1.5,
-                            }}>
-                                {entry.text}
+
+                            {/* Avatar + listening/thinking (real interaction, active only) */}
+                            {sessionState === 'active' && (
+                                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                                    <LaraAvatar state={voiceState} />
+                                    <div style={{ height: 64, position: 'relative', width: 180, flexShrink: 0 }}>
+                                        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: voiceState === 'listening' && sessionState === 'active' ? 1 : 0, transition: 'opacity 0.4s' }}>
+                                            <ListeningIndicator isVisible={voiceState === 'listening'} />
+                                        </div>
+                                        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: voiceState === 'thinking' && sessionState === 'active' ? 1 : 0, transition: 'opacity 0.4s' }}>
+                                            <ThinkingIndicator isVisible={voiceState === 'thinking'} />
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Speech text (real, active only) */}
+                            {sessionState === 'active' && speechText && (
+                                <div style={{ maxWidth: 520, textAlign: 'center', flexShrink: 0 }}>
+                                    <p style={{ fontSize: 17, fontWeight: 500, color: 'var(--vs-ink)', lineHeight: 1.55, margin: 0 }}>
+                                        {speechText}
+                                    </p>
+                                </div>
+                            )}
+
+                            {/* Stats strip (real, active only) */}
+                            {sessionState === 'active' && (
+                                <div style={{
+                                    display: 'flex', background: 'var(--vs-surface)', borderRadius: 10, overflow: 'hidden',
+                                    border: '1px solid var(--vs-line)', flexShrink: 0,
+                                }}>
+                                    {[
+                                        { label: 'Turn', value: turnCount },
+                                        { label: 'Level', value: `${difficulty}/5` },
+                                        { label: 'Mood', value: mood, cap: true },
+                                        ...(strategy !== 'neutral' ? [{ label: 'Strategy', value: strategy, blue: true }] : []),
+                                    ].map((item, i, arr) => (
+                                        <div key={item.label} style={{
+                                            padding: '8px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2,
+                                            borderRight: i < arr.length - 1 ? '1px solid var(--vs-line)' : 'none',
+                                        }}>
+                                            <span style={{ fontSize: 9, color: 'var(--vs-muted)', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 700 }}>{item.label}</span>
+                                            <span style={{ fontSize: 13, fontWeight: 700, color: item.blue ? 'var(--vs-blue)' : 'var(--vs-ink)', textTransform: item.cap ? 'capitalize' : 'none' }}>{item.value}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {/* Vision alert (real, active only) */}
+                            {sessionState === 'active' && visionAlert && (
+                                <div style={{
+                                    display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
+                                    width: '100%', maxWidth: 600,
+                                    background: alertColors.bg, border: `1px solid ${alertColors.border}`,
+                                    borderRadius: 10, padding: '10px 12px', color: alertColors.text, flexShrink: 0,
+                                }}>
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+                                        <span style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                                            {visionAlert.type === 'absence' ? 'Vision Alert' : 'Attention Alert'}
+                                        </span>
+                                        <span style={{ fontSize: 12, fontWeight: 600 }}>{visionAlert.message}</span>
+                                    </div>
+                                    <button
+                                        onClick={() => setVisionAlert(null)}
+                                        aria-label="Dismiss vision alert"
+                                        style={{ border: 'none', background: 'transparent', color: alertColors.text, cursor: 'pointer', fontSize: 16, lineHeight: 1, padding: 0 }}
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+                            )}
+
+                            {/* Vision stats (real, active only) */}
+                            {sessionState === 'active' && (
+                                <div style={{
+                                    display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap',
+                                    width: '100%', maxWidth: 620,
+                                    background: 'var(--vs-surface)', border: '1px solid var(--vs-line)',
+                                    borderRadius: 10, padding: '10px 14px', flexShrink: 0,
+                                }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: attentionColors.bg, borderRadius: 999, padding: '6px 10px' }}>
+                                        <div style={{ width: 8, height: 8, borderRadius: '50%', background: attentionColors.dot }} />
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                                            <span style={{ fontSize: 9, color: 'var(--vs-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Attention</span>
+                                            <span style={{ fontSize: 12, color: attentionColors.text, fontWeight: 700 }}>{liveVision.attention}</span>
+                                        </div>
+                                    </div>
+
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: 5, minWidth: 150, flex: 1 }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                            <span style={{ fontSize: 9, color: 'var(--vs-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Engagement</span>
+                                            <span style={{ fontSize: 11, color: 'var(--vs-ink)', fontWeight: 700 }}>{Math.round((liveVision.engagement ?? 0) * 100)}%</span>
+                                        </div>
+                                        <div style={{ height: 7, background: 'var(--vs-line)', borderRadius: 999, overflow: 'hidden' }}>
+                                            <div style={{
+                                                width: `${Math.max(0, Math.min(100, (liveVision.engagement ?? 0) * 100))}%`,
+                                                height: '100%',
+                                                background: 'linear-gradient(90deg, var(--vs-amber) 0%, var(--vs-mint) 100%)',
+                                                borderRadius: 999, transition: 'width 0.4s ease',
+                                            }} />
+                                        </div>
+                                    </div>
+
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: 1, minWidth: 78 }}>
+                                        <span style={{ fontSize: 9, color: 'var(--vs-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>Presence</span>
+                                        <span style={{ fontSize: 12, fontWeight: 700, color: liveVision.presence ? 'var(--vs-mint)' : 'var(--vs-muted)' }}>
+                                            {liveVision.presence ? 'In frame' : 'No face'}
+                                        </span>
+                                    </div>
+
+                                    {lastGesture && (
+                                        <div style={{
+                                            background: 'var(--vs-blue-soft)', color: 'var(--vs-blue-deep)', border: '1px solid #c4d7f5',
+                                            borderRadius: 999, padding: '7px 12px', fontSize: 11, fontWeight: 800,
+                                            letterSpacing: '0.04em', textTransform: 'uppercase', animation: 'fadeGesture 2s linear forwards',
+                                        }}>
+                                            {gestureLabel}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+
+                            {/* Teaching panel (real, active only) */}
+                            {sessionState === 'active' && (teachingTopic || currentActivity) && (
+                                <div style={{ width: '100%', maxWidth: 640, flexShrink: 0 }}>
+                                    <TeachingPanel
+                                        activity={currentActivity}
+                                        feedback={teachingFeedback}
+                                        onAnswer={handleTeachingAnswer}
+                                        onHint={handleTeachingHint}
+                                        onRepeat={handleTeachingRepeat}
+                                        disabled={sessionState !== 'active'}
+                                    />
+                                </div>
+                            )}
+
+                            {/* Controls */}
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0, marginTop: 4 }}>
+                                {(sessionState === 'waiting' || sessionState === 'ended') && (
+                                    <button onClick={handleStartSession} disabled={wsStatus !== 'connected'} style={{
+                                        background: wsStatus === 'connected' ? 'var(--vs-blue)' : 'var(--vs-line-strong)',
+                                        color: '#fff', border: 'none', borderRadius: 10,
+                                        padding: '12px 36px', fontSize: 14, fontWeight: 700,
+                                        cursor: wsStatus === 'connected' ? 'pointer' : 'not-allowed',
+                                        display: 'flex', alignItems: 'center', gap: 9, fontFamily: 'inherit',
+                                        boxShadow: wsStatus === 'connected' ? '0 4px 16px rgba(47,111,228,0.28)' : 'none',
+                                    }}>
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21" /></svg>
+                                        {sessionState === 'ended' ? 'Start New Session' : 'Start Session'}
+                                    </button>
+                                )}
+                                {sessionState === 'starting' && (
+                                    <div style={{
+                                        background: 'var(--vs-mint-soft)', border: '1px solid #cfe5da', borderRadius: 10,
+                                        padding: '12px 32px', fontSize: 13, fontWeight: 600, color: 'var(--vs-mint)',
+                                        display: 'flex', alignItems: 'center', gap: 9,
+                                    }}>
+                                        <div style={{ width: 14, height: 14, borderRadius: '50%', border: '2px solid var(--vs-mint)', borderTopColor: 'transparent', animation: 'spin 0.8s linear infinite' }} />
+                                        Starting LaRa…
+                                    </div>
+                                )}
+                                {sessionState === 'active' && (
+                                    <button onClick={handleStopSession} style={{
+                                        background: 'var(--vs-rose-soft)', color: 'var(--vs-rose)',
+                                        border: '1px solid #eecfca', borderRadius: 10,
+                                        padding: '10px 24px', fontSize: 13, fontWeight: 700,
+                                        cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'inherit',
+                                    }}>
+                                        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2" /></svg>
+                                        End Session
+                                    </button>
+                                )}
                             </div>
                         </div>
-                    ))}
-                    <div ref={transcriptEndRef} />
-                </div>
+                    </section>
 
-                {/* Footer */}
-                <div style={{ padding: '12px 14px', borderTop: '1px solid #f1f5f9', flexShrink: 0 }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 12px', fontSize: 11, color: '#94a3b8' }}>
-                        <div>Child: <strong style={{ color: '#475569' }}>{childId ?? '—'}</strong></div>
-                        <div>Turns: <strong style={{ color: '#475569' }}>{turnCount}</strong></div>
-                        {sessionState === 'active' && (
-                            <>
-                                <div>Confidence: <strong style={{ color: '#475569' }}>{Math.round(moodConf * 100)}%</strong></div>
-                                <div>Time: <strong style={{ color: '#475569' }}>{formatDuration(sessionDuration)}</strong></div>
-                            </>
-                        )}
-                    </div>
+                    {/* ── RIGHT · TRANSCRIPT ── */}
+                    <section className="vs-pane vs-transcript" style={{
+                        width: 312, flexShrink: 0, display: 'flex', flexDirection: 'column',
+                        borderLeft: '1px solid var(--vs-line)',
+                    }}>
+                        <div style={{ padding: '14px 18px 12px', borderBottom: '1px solid var(--vs-line)', flexShrink: 0 }}>
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                                <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--vs-muted)' }}>Transcript</span>
+                                <div style={{
+                                    display: 'inline-flex', alignItems: 'center', gap: 4,
+                                    background: sessionState === 'active' ? 'var(--vs-mint-soft)' : '#f1ede4',
+                                    border: `1px solid ${sessionState === 'active' ? '#cfe5da' : 'var(--vs-line)'}`,
+                                    borderRadius: 999, padding: '2px 8px', fontSize: 9, fontWeight: 700,
+                                    color: sessionState === 'active' ? 'var(--vs-mint)' : 'var(--vs-muted)',
+                                    textTransform: 'uppercase', letterSpacing: '0.07em',
+                                }}>
+                                    <div style={{ width: 5, height: 5, borderRadius: '50%', background: sessionState === 'active' ? '#3a9d7a' : 'var(--vs-line-strong)', animation: sessionState === 'active' ? 'pulse 1.5s infinite' : 'none' }} />
+                                    {sessionState === 'active' ? 'Live' : sessionState === 'starting' ? 'Starting…' : sessionState === 'ended' ? 'Ended' : 'Waiting'}
+                                </div>
+                            </div>
+                            <div style={{ fontSize: 11, color: 'var(--vs-muted)', marginTop: 3 }}>
+                                Session: {sessionUuid?.slice(0, 8) ?? '—'}
+                            </div>
+                        </div>
+
+                        <div style={{ flex: 1, overflowY: 'auto', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 9 }}>
+                            {transcript.length === 0 ? (
+                                <div style={{ color: 'var(--vs-muted)', fontSize: 12, textAlign: 'center', marginTop: 36, lineHeight: 1.6 }}>
+                                    {sessionState === 'waiting' ? 'Conversation appears here after you start the session.' : sessionState === 'ended' ? 'No conversation recorded this session.' : 'Waiting for the first turn…'}
+                                </div>
+                            ) : transcript.map((entry, i) => (
+                                <div key={i} style={{ alignSelf: entry.speaker === 'lara' ? 'flex-start' : 'flex-end', maxWidth: '88%' }}>
+                                    <div style={{ fontSize: 9, fontWeight: 700, marginBottom: 2, color: entry.speaker === 'lara' ? 'var(--vs-blue)' : 'var(--vs-mint)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+                                        {entry.speaker === 'lara' ? 'LaRa' : 'Child'}
+                                    </div>
+                                    <div style={{
+                                        background: entry.speaker === 'lara' ? 'var(--vs-blue-soft)' : 'var(--vs-mint-soft)',
+                                        border: `1px solid ${entry.speaker === 'lara' ? '#c4d7f5' : '#cfe5da'}`,
+                                        borderRadius: entry.speaker === 'lara' ? '3px 10px 10px 10px' : '10px 3px 10px 10px',
+                                        padding: '7px 11px', fontSize: 12, color: 'var(--vs-ink)', lineHeight: 1.5,
+                                    }}>
+                                        {entry.text}
+                                    </div>
+                                </div>
+                            ))}
+                            <div ref={transcriptEndRef} />
+                        </div>
+
+                        <div style={{ padding: '12px 14px', borderTop: '1px solid var(--vs-line)', flexShrink: 0 }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 12px', fontSize: 11, color: 'var(--vs-muted)' }}>
+                                <div>Child: <strong style={{ color: 'var(--vs-soft)' }}>{childId ?? '—'}</strong></div>
+                                <div>Turns: <strong style={{ color: 'var(--vs-soft)' }}>{turnCount}</strong></div>
+                                {sessionState === 'active' && (
+                                    <>
+                                        <div>Confidence: <strong style={{ color: 'var(--vs-soft)' }}>{Math.round(moodConf * 100)}%</strong></div>
+                                        <div>Time: <strong style={{ color: 'var(--vs-soft)' }}>{formatDuration(sessionDuration)}</strong></div>
+                                    </>
+                                )}
+                            </div>
+                        </div>
+                    </section>
                 </div>
-            </div>
+            </main>
 
             {/* ══ SESSION SUMMARY OVERLAY ══ */}
             {showSummary && summary && (
                 <div style={{
                     position: 'fixed', inset: 0, zIndex: 200,
-                    background: 'rgba(15,23,42,0.6)',
+                    background: 'rgba(35,43,58,0.55)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    backdropFilter: 'blur(5px)',
+                    padding: 20,
                 }}>
                     <div style={{
-                        background: 'white', borderRadius: 20, padding: '32px 36px',
-                        width: 500, maxWidth: '92vw', maxHeight: '90vh', overflowY: 'auto',
-                        boxShadow: '0 24px 64px rgba(0,0,0,0.2)',
+                        background: 'var(--vs-surface)', borderRadius: 16, padding: '28px 32px',
+                        width: 520, maxWidth: '94vw', maxHeight: '90vh', overflowY: 'auto',
+                        boxShadow: '0 24px 64px rgba(35,43,58,0.25)',
+                        border: '1px solid var(--vs-line)',
                     }}>
                         {/* Title */}
-                        <div style={{ textAlign: 'center', marginBottom: 24 }}>
-                            <div style={{ fontSize: 36, marginBottom: 6 }}>🎉</div>
-                            <div style={{ fontSize: 20, fontWeight: 800, color: '#1e293b' }}>Session Complete</div>
-                            <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 3 }}>
+                        <div style={{ textAlign: 'center', marginBottom: 22 }}>
+                            <div style={{
+                                fontSize: 19, fontWeight: 800, color: 'var(--vs-ink)',
+                                fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+                            }}>Session Complete</div>
+                            <div style={{ fontSize: 12, color: 'var(--vs-muted)', marginTop: 3 }}>
                                 {sessionUuid?.slice(0, 8) ?? '—'} · {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                             </div>
                         </div>
@@ -848,14 +948,14 @@ const VoiceSessionPage = () => {
                         {/* Primary stats */}
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10, marginBottom: 10 }}>
                             {[
-                                { icon: '⏱', label: 'Duration',   value: formatDuration(summary.duration) },
-                                { icon: '💬', label: 'Turns',      value: summary.turns },
-                                { icon: '📈', label: 'Peak Level', value: `${summary.difficultyReached}/5` },
+                                { icon: icoClock, label: 'Duration', value: formatDuration(summary.duration) },
+                                { icon: icoChat, label: 'Turns', value: summary.turns },
+                                { icon: icoChart, label: 'Peak Level', value: `${summary.difficultyReached}/5` },
                             ].map(item => (
-                                <div key={item.label} style={{ background: '#f8fafc', borderRadius: 10, padding: '14px 10px', textAlign: 'center', border: '1px solid #f1f5f9' }}>
-                                    <div style={{ fontSize: 20, marginBottom: 3 }}>{item.icon}</div>
-                                    <div style={{ fontSize: 18, fontWeight: 800, color: '#1e293b' }}>{item.value}</div>
-                                    <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{item.label}</div>
+                                <div key={item.label} style={{ background: '#faf7f0', borderRadius: 12, padding: '14px 10px', textAlign: 'center', border: '1px solid var(--vs-line)' }}>
+                                    <div style={{ color: 'var(--vs-blue)', marginBottom: 5, display: 'flex', justifyContent: 'center' }}>{item.icon}</div>
+                                    <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--vs-ink)' }}>{item.value}</div>
+                                    <div style={{ fontSize: 10, color: 'var(--vs-muted)', marginTop: 2, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{item.label}</div>
                                 </div>
                             ))}
                         </div>
@@ -863,35 +963,39 @@ const VoiceSessionPage = () => {
                         {/* Secondary stats */}
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10, marginBottom: 18 }}>
                             {[
-                                { icon: '🤖', label: 'LaRa Responses', value: summary.laraResponses },
-                                { icon: '🧒', label: 'Child Turns',     value: summary.childUtterances },
-                                { icon: '✨', label: 'Engagement',      value: `${summary.engagementPct}%` },
+                                { icon: icoSpark, label: 'LaRa Responses', value: summary.laraResponses, color: 'var(--vs-mint)' },
+                                { icon: icoChild, label: 'Child Turns', value: summary.childUtterances, color: 'var(--vs-blue)' },
+                                { icon: icoTarget, label: 'Engagement', value: `${summary.engagementPct}%`, color: 'var(--vs-amber)' },
                             ].map(item => (
-                                <div key={item.label} style={{ background: '#f8fafc', borderRadius: 10, padding: '12px 8px', textAlign: 'center', border: '1px solid #f1f5f9' }}>
-                                    <div style={{ fontSize: 17, marginBottom: 2 }}>{item.icon}</div>
-                                    <div style={{ fontSize: 16, fontWeight: 700, color: '#1e293b' }}>{item.value}</div>
-                                    <div style={{ fontSize: 9, color: '#94a3b8', marginTop: 2, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{item.label}</div>
+                                <div key={item.label} style={{ background: '#faf7f0', borderRadius: 12, padding: '12px 8px', textAlign: 'center', border: '1px solid var(--vs-line)' }}>
+                                    <div style={{ color: item.color, marginBottom: 4, display: 'flex', justifyContent: 'center' }}>{item.icon}</div>
+                                    <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--vs-ink)' }}>{item.value}</div>
+                                    <div style={{ fontSize: 9, color: 'var(--vs-muted)', marginTop: 2, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{item.label}</div>
                                 </div>
                             ))}
                         </div>
 
                         {/* Teaching stats */}
                         {summary.teachingTopic && (
-                            <div style={{ background: '#f0fdf4', borderRadius: 12, padding: '14px 16px', marginBottom: 20, border: '1px solid #bbf7d0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <div style={{
+                                background: 'var(--vs-mint-soft)', borderRadius: 12, padding: '14px 16px',
+                                marginBottom: 20, border: '1px solid #cfe5da',
+                                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                            }}>
                                 <div>
-                                    <div style={{ fontSize: 10, fontWeight: 700, color: '#166534', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 4 }}>Curriculum Focus</div>
-                                    <div style={{ fontSize: 16, fontWeight: 800, color: '#14532d' }}>{summary.teachingTopic}</div>
+                                    <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--vs-mint)', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 4 }}>Curriculum Focus</div>
+                                    <div style={{ fontSize: 15, fontWeight: 800, color: '#25603f' }}>{summary.teachingTopic}</div>
                                 </div>
                                 <div style={{ textAlign: 'right' }}>
-                                    <div style={{ fontSize: 10, fontWeight: 700, color: '#166534', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 4 }}>Mastery Achieved</div>
-                                    <div style={{ fontSize: 16, fontWeight: 800, color: '#14532d' }}>{summary.teachingMastery}%</div>
+                                    <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--vs-mint)', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 4 }}>Mastery Achieved</div>
+                                    <div style={{ fontSize: 15, fontWeight: 800, color: '#25603f' }}>{summary.teachingMastery}%</div>
                                 </div>
                             </div>
                         )}
 
                         {/* Mood breakdown */}
-                        <div style={{ background: '#f8fafc', borderRadius: 12, padding: '14px 16px', marginBottom: 20, border: '1px solid #f1f5f9' }}>
-                            <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 10 }}>Mood Profile</div>
+                        <div style={{ background: '#faf7f0', borderRadius: 12, padding: '14px 16px', marginBottom: 20, border: '1px solid var(--vs-line)' }}>
+                            <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--vs-muted)', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: 10 }}>Mood Profile</div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
                                 {Object.entries(summary.moodBreakdown).sort((a, b) => b[1] - a[1]).map(([m, count]) => {
                                     const mc2 = moodColor(m);
@@ -910,7 +1014,7 @@ const VoiceSessionPage = () => {
                                     );
                                 })}
                                 {Object.keys(summary.moodBreakdown).length === 0 && (
-                                    <div style={{ fontSize: 12, color: '#94a3b8' }}>No mood data recorded this session</div>
+                                    <div style={{ fontSize: 12, color: 'var(--vs-muted)' }}>No mood data recorded this session</div>
                                 )}
                             </div>
                         </div>
@@ -918,18 +1022,18 @@ const VoiceSessionPage = () => {
                         {/* Actions */}
                         <div style={{ display: 'flex', gap: 10 }}>
                             <button onClick={() => { setShowSummary(false); handleStartSession(); }} disabled={wsStatus !== 'connected'} style={{
-                                flex: 1, background: '#2563eb', color: 'white',
-                                border: 'none', borderRadius: 11, padding: '12px',
-                                fontSize: 13, fontWeight: 700, cursor: 'pointer',
+                                flex: 1, background: 'var(--vs-blue)', color: 'white',
+                                border: 'none', borderRadius: 10, padding: '12px',
+                                fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7,
                             }}>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21" /></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21" /></svg>
                                 New Session
                             </button>
                             <button onClick={() => navigate(`/dashboard/family/${childId}`)} style={{
-                                flex: 1, background: '#f1f5f9', color: '#475569',
-                                border: '1px solid #e2e8f0', borderRadius: 11, padding: '12px',
-                                fontSize: 13, fontWeight: 700, cursor: 'pointer',
+                                flex: 1, background: '#f1ede4', color: 'var(--vs-soft)',
+                                border: '1px solid var(--vs-line)', borderRadius: 10, padding: '12px',
+                                fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit',
                             }}>
                                 Back to Dashboard
                             </button>
@@ -939,9 +1043,25 @@ const VoiceSessionPage = () => {
             )}
 
             <style>{`
+                .vs-root {
+                    --vs-canvas:#f6f2ea; --vs-surface:#ffffff; --vs-line:#e8e1d4; --vs-line-strong:#d8cfbf;
+                    --vs-ink:#232b3a; --vs-soft:#59647a; --vs-muted:#8e97a8;
+                    --vs-blue:#2f6fe4; --vs-blue-deep:#1f56b8; --vs-blue-soft:#eaf1fd;
+                    --vs-mint:#3a9d7a; --vs-mint-soft:#e4f1ec;
+                    --vs-amber:#b98a2f; --vs-amber-soft:#f6edd9;
+                    --vs-rose:#c23b35; --vs-rose-soft:#f9e8e6;
+                }
                 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
                 @keyframes spin  { to { transform: rotate(360deg); } }
                 @keyframes fadeGesture { 0% { opacity: 0; transform: translateY(4px); } 15% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-2px); } }
+                .vs-main { overflow: hidden; }
+                @media (max-width: 960px) {
+                    .vs-main { overflow-y: auto; flex-direction: column; }
+                    .vs-workspace { flex: none; height: auto; flex-direction: column; }
+                    .vs-lesson { width: 100% !important; border-right: none !important; border-bottom: 1px solid var(--vs-line); }
+                    .vs-transcript { width: 100% !important; border-left: none !important; border-top: 1px solid var(--vs-line); }
+                    .vs-tutor { min-height: 560px; }
+                }
             `}</style>
         </div>
     );

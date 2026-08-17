@@ -69,13 +69,13 @@ export default function AdminUserManagement() {
     return (
         <AdminLayout title="User Management" subtitle="Review and moderate platform access for clinicians and staff.">
             <article className="clinical-panel" style={{ padding: 0 }}>
-                <div className="clinical-panel__header" style={{ padding: '24px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className="clinical-panel__header" style={{ padding: '24px', borderBottom: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div className="search-box" style={{ position: 'relative', width: '300px' }}>
                         <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted)' }} />
                         <input 
                             type="text" 
                             placeholder="Search by name or email..." 
-                            style={{ width: '100%', padding: '10px 12px 10px 40px', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '13px' }}
+                            style={{ width: '100%', padding: '10px 12px 10px 40px', borderRadius: '8px', border: '1px solid var(--color-border)', fontSize: '13px' }}
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
@@ -88,7 +88,7 @@ export default function AdminUserManagement() {
                 <div style={{ overflowX: 'auto' }}>
                     <table className="session-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
-                            <tr style={{ textAlign: 'left', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: 'var(--color-text-muted)', fontSize: '11px' }}>
+                            <tr style={{ textAlign: 'left', background: 'var(--color-bg)', borderBottom: '1px solid var(--color-border)', color: 'var(--color-text-muted)', fontSize: '11px' }}>
                                 <th style={{ padding: '12px 24px' }}>NAME</th>
                                 <th style={{ padding: '12px 24px' }}>ROLE</th>
                                 <th style={{ padding: '12px 24px' }}>STATUS</th>
@@ -98,7 +98,7 @@ export default function AdminUserManagement() {
                         </thead>
                         <tbody>
                             {filteredUsers.map(user => (
-                                <tr key={user.id} style={{ borderBottom: '1px solid #f1f5f9', fontSize: '13px' }}>
+                                <tr key={user.id} style={{ borderBottom: '1px solid var(--color-border)', fontSize: '13px' }}>
                                     <td style={{ padding: '16px 24px' }}>
                                         <div style={{ fontWeight: 700, color: 'var(--color-text-primary)' }}>{user.name}</div>
                                         <div style={{ fontSize: '11px', color: 'var(--color-text-muted)', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
@@ -106,7 +106,7 @@ export default function AdminUserManagement() {
                                         </div>
                                     </td>
                                     <td style={{ padding: '16px 24px' }}>
-                                        <span style={{ fontSize: '11px', fontWeight: 700, background: '#f1f5f9', padding: '4px 8px', borderRadius: '4px' }}>
+                                        <span style={{ fontSize: '11px', fontWeight: 700, background: 'var(--color-bg)', padding: '4px 8px', borderRadius: '4px' }}>
                                             {user.role?.replace('ROLE_', '')}
                                         </span>
                                     </td>
@@ -121,12 +121,12 @@ export default function AdminUserManagement() {
                                     <td style={{ padding: '16px 24px', textAlign: 'right' }}>
                                         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
                                             {user.status === 'PENDING' && (
-                                                <button onClick={() => handleApprove(user.id)} title="Approve" style={{ color: '#10b981', padding: '6px', borderRadius: '6px', border: '1px solid #d1fae5' }}><CheckCircle size={16} /></button>
+                                                <button onClick={() => handleApprove(user.id)} title="Approve" style={{ color: 'var(--color-accent)', padding: '6px', borderRadius: '6px', border: '1px solid var(--color-accent-light)' }}><CheckCircle size={16} /></button>
                                             )}
                                             {user.status !== 'REJECTED' && (
-                                                <button onClick={() => handleSuspend(user.id)} title="Suspend" style={{ color: '#f59e0b', padding: '6px', borderRadius: '6px', border: '1px solid #fef3c7' }}><XCircle size={16} /></button>
+                                                <button onClick={() => handleSuspend(user.id)} title="Suspend" style={{ color: 'var(--color-warning)', padding: '6px', borderRadius: '6px', border: '1px solid var(--color-warning-light)' }}><XCircle size={16} /></button>
                                             )}
-                                            <button onClick={() => handleDelete(user.id)} title="Delete Permanently" style={{ color: '#ef4444', padding: '6px', borderRadius: '6px', border: '1px solid #fee2e2' }}><Trash2 size={16} /></button>
+                                            <button onClick={() => handleDelete(user.id)} title="Delete Permanently" style={{ color: 'var(--color-danger)', padding: '6px', borderRadius: '6px', border: '1px solid var(--color-danger-light)' }}><Trash2 size={16} /></button>
                                         </div>
                                     </td>
                                 </tr>

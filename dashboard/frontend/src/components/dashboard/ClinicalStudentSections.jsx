@@ -192,7 +192,7 @@ function StabilityMeter({ value }) {
 
 function ProgressBar({ value, variant = 'primary' }) {
     return (
-        <div className="progress-bar" style={{ height: 8, background: '#e2e8f0', borderRadius: 4, overflow: 'hidden' }}>
+        <div className="progress-bar" style={{ height: 8, background: 'var(--line)', borderRadius: 4, overflow: 'hidden' }}>
             <div 
                 className={`progress-fill ${variant}`} 
                 style={{ 
@@ -419,7 +419,7 @@ export default function ClinicalStudentSections({ analytics: rawAnalytics, riskS
                                         <XAxis dataKey="emotion" tick={{fontSize: 12}} />
                                         <YAxis />
                                         <Tooltip cursor={{fill: 'transparent'}} />
-                                        <Bar dataKey="count" fill="#8b5cf6" radius={[4, 4, 0, 0]} barSize={40} />
+                                        <Bar dataKey="count" fill="#2f6fe4" radius={[4, 4, 0, 0]} barSize={40} />
                                     </BarChart>
                                 </ResponsiveContainer>
                             )}
@@ -521,7 +521,7 @@ export default function ClinicalStudentSections({ analytics: rawAnalytics, riskS
                     <div className="session-table-container" style={{ overflowX: 'auto' }}>
                         <table className="session-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                             <thead>
-                                <tr style={{ textAlign: 'left', borderBottom: '1px solid #e2e8f0', color: 'var(--color-text-muted)', fontSize: 12 }}>
+                                <tr style={{ textAlign: 'left', borderBottom: '1px solid var(--line)', color: 'var(--color-text-muted)', fontSize: 12 }}>
                                     <th style={{ padding: '12px 8px' }}>DATE</th>
                                     <th style={{ padding: '12px 8px' }}>DURATION</th>
                                     <th style={{ padding: '12px 8px' }}>ENGAGEMENT</th>
@@ -532,7 +532,7 @@ export default function ClinicalStudentSections({ analytics: rawAnalytics, riskS
                             </thead>
                             <tbody>
                                 {analytics?.sessionHistory?.map(s => (
-                                    <tr key={s.id} style={{ borderBottom: '1px solid #f1f5f9', fontSize: 13 }}>
+                                    <tr key={s.id} style={{ borderBottom: '1px solid var(--line-light)', fontSize: 13 }}>
                                         <td style={{ padding: '12px 8px', fontWeight: 600 }}>{new Date(s.date).toLocaleDateString()}</td>
                                         <td style={{ padding: '12px 8px' }}>{Math.round(s.duration / 60)} min</td>
                                         <td style={{ padding: '12px 8px' }}>{Math.round((s.engagement || 0) * 100)}%</td>
@@ -631,8 +631,8 @@ export default function ClinicalStudentSections({ analytics: rawAnalytics, riskS
                                         <div key={idx} style={{ 
                                             padding: '12px', 
                                             borderRadius: 8, 
-                                            background: '#f8fafc', 
-                                            border: '1px solid #e2e8f0',
+                                            background: 'var(--surface-soft)', 
+                                            border: '1px solid var(--line)',
                                             marginBottom: 10,
                                             fontSize: 13,
                                             display: 'flex',

@@ -48,10 +48,10 @@ export default function ClinicianStudents() {
 
     const getRiskBadge = (risk) => {
         switch (risk) {
-            case 'Low': return { bg: '#ecfdf5', text: '#059669' };
-            case 'Medium': return { bg: '#fef3c7', text: '#d97706' };
-            case 'High': return { bg: '#fef2f2', text: '#dc2626' };
-            default: return { bg: '#f1f5f9', text: '#475569' };
+            case 'Low': return { bg: 'var(--color-accent-light)', text: 'var(--color-accent)' };
+            case 'Medium': return { bg: 'var(--color-warning-light)', text: '#b45309' };
+            case 'High': return { bg: 'var(--color-danger-light)', text: 'var(--color-danger)' };
+            default: return { bg: 'var(--color-bg)', text: 'var(--color-text-secondary)' };
         }
     };
 
@@ -93,7 +93,7 @@ export default function ClinicianStudents() {
                                     }}
                                 >
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
-                                        <div style={{ width: 48, height: 48, borderRadius: 24, background: 'linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0369a1', fontWeight: 600, fontSize: 18 }}>
+                                        <div style={{ width: 48, height: 48, borderRadius: 24, background: 'linear-gradient(135deg, var(--color-primary-light) 0%, var(--blue-line) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-primary-dark)', fontWeight: 600, fontSize: 18 }}>
                                             {student.name.charAt(0)}
                                         </div>
                                         {student.riskLevel && (
@@ -120,17 +120,17 @@ export default function ClinicianStudents() {
                                                     <span style={{ color: 'var(--color-text-muted)' }}>Engagement</span>
                                                     <span style={{ fontWeight: 600, color: 'var(--color-text-primary)' }}>{student.engagementScore}%</span>
                                                 </div>
-                                                <div style={{ width: '100%', height: 6, background: '#f1f5f9', borderRadius: 3, overflow: 'hidden' }}>
-                                                    <div style={{ width: `${student.engagementScore}%`, height: '100%', background: '#0ea5e9' }}></div>
+                                                <div style={{ width: '100%', height: 6, background: 'var(--color-bg)', borderRadius: 3, overflow: 'hidden' }}>
+                                                    <div style={{ width: `${student.engagementScore}%`, height: '100%', background: 'var(--color-primary)' }}></div>
                                                 </div>
                                             </>
                                         )}
                                         <div style={{ fontSize: 12, color: 'var(--color-text-muted)', marginTop: 12 }}>
                                             Last Session: {student.lastSessionDate || 'None'}
-                                            <div style={{ marginTop: 4, display: 'flex', gap: '8px', color: '#475569' }}>
-                                                <span><strong style={{color: '#059669'}}>{student.focusedDuration}</strong> min focus</span>
+                                            <div style={{ marginTop: 4, display: 'flex', gap: '8px', color: 'var(--color-text-secondary)' }}>
+                                                <span><strong style={{color: 'var(--color-accent)'}}>{student.focusedDuration}</strong> min focus</span>
                                                 <span>•</span>
-                                                <span><strong style={{color: '#dc2626'}}>{student.distractionFrames}</strong> distractions</span>
+                                                <span><strong style={{color: 'var(--color-danger)'}}>{student.distractionFrames}</strong> distractions</span>
                                             </div>
                                         </div>
                                     </div>

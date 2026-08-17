@@ -183,14 +183,14 @@ export default function AddChildModal({ isOpen, onClose, onAdd, childToEdit = nu
                                                         fontSize: 13, 
                                                         cursor: 'pointer', 
                                                         transition: 'background 0.2s',
-                                                        background: isSelected ? 'rgba(124, 58, 237, 0.05)' : 'transparent',
+                                                        background: isSelected ? 'rgba(139, 92, 246, 0.06)' : 'transparent',
                                                         borderBottom: '1px solid var(--color-border)',
                                                         display: 'flex',
                                                         justifyContent: 'space-between',
                                                         alignItems: 'center'
                                                     }}
                                                     onMouseEnter={(e) => e.currentTarget.style.background = 'var(--color-bg)'}
-                                                    onMouseLeave={(e) => e.currentTarget.style.background = isSelected ? 'rgba(124, 58, 237, 0.05)' : 'transparent'}
+                                                    onMouseLeave={(e) => e.currentTarget.style.background = isSelected ? 'rgba(139, 92, 246, 0.06)' : 'transparent'}
                                                 >
                                                     <div>
                                                         <div style={{ fontWeight: isSelected ? 600 : 500, color: isSelected ? 'var(--color-primary)' : 'var(--color-text-primary)' }}>{c.name}</div>

@@ -81,7 +81,7 @@ export default function AdminSidebar() {
                 <div className="sidebar-logo-icon" style={{ background: 'var(--color-primary)' }}>A</div>
                 <div className="sidebar-logo-text">La<span>Ra</span> Admin</div>
             </div>
-            <div className="sidebar-role-badge" style={{ background: '#fef2f2', color: '#991b1b' }}>Platform Operations</div>
+            <div className="sidebar-role-badge" style={{ background: 'var(--color-secondary-light)', color: 'var(--lavender-deep)' }}>Platform Operations</div>
 
             <nav className="sidebar-nav">
                 <div className="sidebar-nav-label">Core Operations</div>

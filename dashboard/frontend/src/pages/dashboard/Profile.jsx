@@ -105,9 +105,9 @@ export default function Profile() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginBottom: 24 }}>
                         <div style={{
                             width: 64, height: 64, borderRadius: '50%',
-                            background: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)',
+                            background: 'linear-gradient(135deg, var(--color-primary-light) 0%, var(--blue-line) 100%)',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            color: '#0369a1', fontWeight: 700, fontSize: 26
+                            color: 'var(--color-primary-dark)', fontWeight: 700, fontSize: 26
                         }}>
                             {profileData?.name?.charAt(0)?.toUpperCase() || '?'}
                         </div>
@@ -115,8 +115,8 @@ export default function Profile() {
                             <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--color-text-primary)' }}>{profileData?.name || '—'}</div>
                             <div style={{
                                 display: 'inline-block', marginTop: 6,
-                                background: isClinician ? '#e0f2fe' : '#f0fdf4',
-                                color: isClinician ? '#0369a1' : '#16a34a',
+                                background: isClinician ? 'var(--color-secondary-light)' : 'var(--color-accent-light)',
+                                color: isClinician ? 'var(--lavender-deep)' : 'var(--mint-deep)',
                                 fontSize: 12, fontWeight: 600,
                                 padding: '3px 10px', borderRadius: 999
                             }}>{roleLabel}</div>

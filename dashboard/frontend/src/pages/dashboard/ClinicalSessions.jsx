@@ -3,8 +3,8 @@ import api from '../../services/api';
 import ClinicianSidebar from '../../components/dashboard/ClinicianSidebar';
 
 const STATUS_COLORS = {
-    Completed: { bg: '#ecfdf5', text: '#059669' },
-    Incomplete: { bg: '#fef2f2', text: '#dc2626' },
+    Completed: { bg: 'var(--color-accent-light)', text: 'var(--color-accent)' },
+    Incomplete: { bg: 'var(--color-danger-light)', text: 'var(--color-danger)' },
 };
 export default function ClinicalSessions() {
     const [sessions, setSessions] = useState([]);
@@ -90,7 +90,7 @@ export default function ClinicalSessions() {
                     <div style={{
                         padding: '18px 24px',
                         borderBottom: '1px solid var(--color-border)',
-                        background: '#fafafa',
+                        background: 'var(--color-bg)',
                         display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                     }}>
                         <h2 style={{ fontSize: 17, margin: 0, color: 'var(--color-text-primary)' }}>Session Log</h2>
@@ -121,7 +121,7 @@ export default function ClinicalSessions() {
                                     </tr>
                                 ) : (
                                     filtered.map(session => {
-                                        const sc = STATUS_COLORS[session.status] || { bg: '#f1f5f9', text: '#475569' };
+                                        const sc = STATUS_COLORS[session.status] || { bg: 'var(--color-bg)', text: 'var(--color-text-secondary)' };
                                         return (
                                             <tr
                                                 key={session.id}
@@ -129,7 +129,7 @@ export default function ClinicalSessions() {
                                                     borderBottom: '1px solid var(--color-border)',
                                                     transition: 'background-color 0.15s'
                                                 }}
-                                                onMouseOver={e => e.currentTarget.style.backgroundColor = '#f8fafc'}
+                                                onMouseOver={e => e.currentTarget.style.backgroundColor = 'var(--color-bg)'}
                                                 onMouseOut={e => e.currentTarget.style.backgroundColor = 'transparent'}
                                             >
                                                 {/* Student */}
@@ -137,9 +137,9 @@ export default function ClinicalSessions() {
                                                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                                                         <div style={{
                                                             width: 30, height: 30, borderRadius: '50%',
-                                                            background: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)',
+                                                            background: 'linear-gradient(135deg, var(--color-primary-light) 0%, var(--blue-line) 100%)',
                                                             display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                                            color: '#0369a1', fontWeight: 700, fontSize: 13
+                                                            color: 'var(--color-primary-dark)', fontWeight: 700, fontSize: 13
                                                         }}>
                                                             {session.student.charAt(0)}
                                                         </div>
